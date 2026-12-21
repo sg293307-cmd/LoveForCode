@@ -4,6 +4,8 @@ import { useState } from "react";
 import { Check, Search } from "lucide-react";
 import { DEMO_IDS, DEMO_TEAMS, findTeam, type Team } from "@/lib/teams";
 import { TEAM_STAGES } from "@/lib/data";
+import { Starburst } from "./BrandShapes";
+import { MagneticButton } from "./MagneticButton";
 import { Reveal } from "./Reveal";
 
 function initials(name: string) {
@@ -34,20 +36,26 @@ export function TeamStatus() {
   };
 
   return (
-    <section className="section section-status" id="status">
-      <div className="container-x">
+    <section
+      className="band band-dark sheet-top sheet-overlap"
+      id="status"
+      data-surface="dark"
+    >
+      <div className="wrap">
         <div className="status-head">
-          <Reveal>
-            <span className="section-eyebrow">
-              <span className="num">06</span> — Live Signal
+          <Reveal className="status-head-left">
+            <span className="label">
+              <span className="label-dot" /> 06 — Live Signal
             </span>
-            <h2 className="section-title">
-              TEAM
-              <span className="line gold-text">STATUS.</span>
+            <h2 className="h2 star-hover-parent" style={{ marginTop: 18 }}>
+              Team <span className="kw accent-dark">status.</span>{" "}
+              <span className="star-mark">
+                <Starburst size={28} />
+              </span>
             </h2>
           </Reveal>
-          <Reveal delay={120}>
-            <p className="section-lede">
+          <Reveal className="status-head-right" delay={100}>
+            <p className="body-copy">
               Every squad has a signal. Enter your team ID to see where you
               stand in the dark — stage, score, rank and the road ahead.
             </p>
@@ -73,14 +81,18 @@ export function TeamStatus() {
                     spellCheck={false}
                     maxLength={12}
                   />
-                  <button
-                    type="button"
-                    className="status-scan"
+                  <MagneticButton
+                    variant="primary"
+                    size="sm"
                     onClick={() => scan()}
                     disabled={scanning}
+                    arrow={false}
+                    magnetic={false}
                   >
-                    {scanning ? "Scanning" : "Scan"} <Search size={13} aria-hidden="true" />
-                  </button>
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                      {scanning ? "Scanning" : "Scan"} <Search size={14} />
+                    </span>
+                  </MagneticButton>
                 </div>
                 <div className="status-demo">
                   <span>Try</span>
@@ -98,13 +110,12 @@ export function TeamStatus() {
               </div>
             </Reveal>
 
-            <Reveal delay={100}>
+            <Reveal delay={90}>
               <div className="status-info-cards">
                 <div className="status-info-card">
                   <strong>Live updates</strong>
                   <span>
-                    Status refreshes every time a round closes — no need to
-                    reload anything on your end.
+                    Status refreshes every time a round closes — no reload needed.
                   </span>
                 </div>
                 <div className="status-info-card">
@@ -117,7 +128,7 @@ export function TeamStatus() {
             </Reveal>
           </div>
 
-          <Reveal delay={140}>
+          <Reveal className="status-right" delay={120}>
             <div className="status-dash" aria-live="polite">
               {scanning ? (
                 <div className="dash-scanning">
@@ -127,7 +138,7 @@ export function TeamStatus() {
                     </span>
                   </div>
                   <div className="scan-line" />
-                  <div className="scan-line" style={{ width: "70%" }} />
+                  <div className="scan-line" style={{ width: "68%" }} />
                   <span>Looking up {query || "team"}…</span>
                 </div>
               ) : missing ? (
@@ -136,12 +147,12 @@ export function TeamStatus() {
                     <span className="dash-signal">
                       <i /> Signal lost
                     </span>
-                    <span className="dash-status">
-                      <i /> Not found
-                    </span>
+                    <span className="dash-status is-miss">Not found</span>
                   </div>
                   <div className="dash-missing">
-                    <span className="script-fail">Silence.</span>
+                    <span className="kw accent-dark" style={{ fontSize: "2.4rem" }}>
+                      Silence.
+                    </span>
                     <h3>No team found with that ID.</h3>
                     <p>
                       Check the spelling — IDs look like LFC-0427 and are shared
@@ -169,9 +180,7 @@ function TeamDashboard({ team }: { team: Team }) {
         <span className="dash-signal">
           <i /> Signal acquired
         </span>
-        <span className="dash-status">
-          <i /> Active
-        </span>
+        <span className="dash-status">Active</span>
       </div>
 
       <h3 className="dash-team">{team.name}</h3>
@@ -187,7 +196,7 @@ function TeamDashboard({ team }: { team: Team }) {
       <div className="dash-stats">
         <div className="dash-stat">
           <span>Current stage</span>
-          <strong className="gold">{stageNumber}</strong>
+          <strong className="is-accent">{stageNumber}</strong>
         </div>
         <div className="dash-stat">
           <span>Review score</span>
@@ -203,11 +212,12 @@ function TeamDashboard({ team }: { team: Team }) {
         <div className="dash-progress-title">Journey to the finale</div>
         <div className="dash-steps">
           {TEAM_STAGES.map((stage, i) => {
-            const state = i < team.stageIndex ? "done" : i === team.stageIndex ? "current" : "todo";
+            const state =
+              i < team.stageIndex ? "done" : i === team.stageIndex ? "current" : "todo";
             return (
               <div key={stage} className={`dash-step ${state}`}>
                 <span className="step-dot">
-                  {state === "done" ? <Check aria-hidden="true" /> : null}
+                  {state === "done" ? <Check size={14} strokeWidth={2.5} aria-hidden="true" /> : null}
                 </span>
                 <span className="step-name">{stage}</span>
               </div>
@@ -239,7 +249,6 @@ function TeamDashboard({ team }: { team: Team }) {
           Updated {team.updated}
         </div>
       </div>
-
     </>
   );
 }

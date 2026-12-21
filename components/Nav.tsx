@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ArrowRight, Equal, X } from "lucide-react";
+import { Starburst } from "./BrandShapes";
+import { MagneticButton } from "./MagneticButton";
 
 const LINKS = [
   { label: "Tracks", id: "tracks" },
@@ -11,7 +13,7 @@ const LINKS = [
   { label: "Prizes", id: "prizes" },
   { label: "Timeline", id: "timeline" },
   { label: "ID Card", id: "id-card" },
-  { label: "Team Status", id: "status" },
+  { label: "Status", id: "status" },
   { label: "About", id: "about" },
   { label: "Sponsors", id: "sponsors" },
 ];
@@ -20,13 +22,36 @@ export function Nav() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [yieldCta, setYieldCta] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 60);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Smart CTA de-duplication: flip solid nav CTA to outlined ghost when another primary CTA is visible
+  useEffect(() => {
+    const targets = Array.from(document.querySelectorAll("[data-primary-cta='hero'], [data-primary-cta='footer']"));
+    if (!targets.length || typeof IntersectionObserver === "undefined") {
+      setYieldCta(false);
+      return;
+    }
+    const visibleSet = new Set<Element>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visibleSet.add(entry.target);
+          else visibleSet.delete(entry.target);
+        }
+        setYieldCta(visibleSet.size > 0);
+      },
+      { threshold: 0.25 }
+    );
+    targets.forEach((t) => io.observe(t));
+    return () => io.disconnect();
+  }, [pathname]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -54,48 +79,71 @@ export function Nav() {
       <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
         <div className="nav-shell">
           <Link href="/" className="nav-brand" aria-label="Love For Code 2.0 home">
-            <span className="nav-brand-mark" aria-hidden="true">
-              <span>LF</span>
+            <span className="nav-brand-dot" aria-hidden="true">
+              <Starburst size={14} />
             </span>
-            <span className="nav-brand-text">
-              <strong>LOVE FOR CODE</strong>
-              <em>Zero Hour · 2.0</em>
+            <span className="nav-brand-word">
+              Love For Code <span className="nav-brand-ver">2.0</span>
             </span>
           </Link>
 
           <nav className="nav-desktop" aria-label="Primary">
-            {LINKS.map((link, i) => (
-              <span key={link.id} className="contents">
-                <a href={hrefFor(link.id)} className="nav-link">
-                  {link.label}
-                </a>
-                {i < LINKS.length - 1 && <span className="nav-sep" aria-hidden="true" />}
-              </span>
+            {LINKS.map((link) => (
+              <a key={link.id} href={hrefFor(link.id)} className="nav-link">
+                {link.label}
+              </a>
             ))}
-            <Link href="/register" className="nav-register">
-              Register <ArrowRight size={13} strokeWidth={2.2} />
-            </Link>
+            <div className="nav-cta-wrap">
+              <MagneticButton
+                as="link"
+                href="/register"
+                size="sm"
+                variant="primary"
+                className={yieldCta ? "nav-cta-ghost" : ""}
+              >
+                Register
+              </MagneticButton>
+            </div>
           </nav>
 
-          <div className="nav-mobile-actions">
-            <Link href="/register" className="nav-mobile-cta">
-              Register
-            </Link>
-            <button
-              type="button"
-              className="nav-mobile-btn"
-              aria-label={open ? "Close menu" : "Open menu"}
-              aria-expanded={open}
-              onClick={() => setOpen((v) => !v)}
-            >
-              {open ? <X size={20} /> : <Menu size={20} />}
-            </button>
-          </div>
+          <button
+            type="button"
+            className="nav-mobile-toggle"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span>Menu</span>
+            <span className="nav-mobile-toggle-icon" aria-hidden="true">
+              {open ? <X size={16} strokeWidth={2.2} /> : <Equal size={16} strokeWidth={2.2} />}
+            </span>
+          </button>
         </div>
       </header>
 
       <div className={`mobile-menu ${open ? "is-open" : ""}`} aria-hidden={!open}>
-        <div className="mobile-menu-bg" />
+        <div className="mobile-menu-head">
+          <Link href="/" className="nav-brand" onClick={() => setOpen(false)}>
+            <span className="nav-brand-dot" aria-hidden="true">
+              <Starburst size={14} />
+            </span>
+            <span className="nav-brand-word">
+              Love For Code <span className="nav-brand-ver">2.0</span>
+            </span>
+          </Link>
+          <button
+            type="button"
+            className="nav-mobile-toggle"
+            aria-label="Close menu"
+            onClick={() => setOpen(false)}
+          >
+            <span>Close</span>
+            <span className="nav-mobile-toggle-icon" aria-hidden="true">
+              <X size={16} strokeWidth={2.2} />
+            </span>
+          </button>
+        </div>
+
         <nav className="mobile-nav-list" aria-label="Mobile">
           {LINKS.map((link, i) => (
             <a
@@ -104,16 +152,23 @@ export function Nav() {
               className="mobile-nav-link"
               onClick={() => setOpen(false)}
             >
-              <span>0{i + 1}</span>
-              {link.label}
+              <span>{link.label}</span>
+              <small>0{i + 1}</small>
             </a>
           ))}
         </nav>
+
         <div className="mobile-menu-foot">
-          <Link href="/register" className="btn btn-gold" onClick={() => setOpen(false)}>
-            Register Now <ArrowRight size={15} />
+          <Link href="/register" className="btn btn-primary" onClick={() => setOpen(false)}>
+            <span>Register Now</span>
+            <span className="btn-arrow" aria-hidden="true">
+              <ArrowRight size={17} />
+            </span>
           </Link>
-          <p>Think · Build · Innovate</p>
+          <div className="mobile-menu-meta">
+            <span>NIT Patna</span>
+            <span>12–14 Feb 2027</span>
+          </div>
         </div>
       </div>
     </>

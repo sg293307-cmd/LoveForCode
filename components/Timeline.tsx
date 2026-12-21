@@ -1,8 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { EVENT_START, TIMELINE } from "@/lib/data";
+import { Starburst } from "./BrandShapes";
 import { Reveal } from "./Reveal";
+
+gsap.registerPlugin(ScrollTrigger);
 
 type TimeLeft = { days: string; hours: string; mins: string; secs: string };
 
@@ -23,10 +28,15 @@ function getTimeLeft(): TimeLeft {
   };
 }
 
-const INITIAL: TimeLeft = { days: "--", hours: "--", mins: "--", secs: "--" };
-
 export function Timeline() {
-  const [time, setTime] = useState<TimeLeft>(INITIAL);
+  const [time, setTime] = useState<TimeLeft>({
+    days: "--",
+    hours: "--",
+    mins: "--",
+    secs: "--",
+  });
+  const listRef = useRef<HTMLDivElement>(null);
+  const fillRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setTime(getTimeLeft());
@@ -34,58 +44,99 @@ export function Timeline() {
     return () => window.clearInterval(id);
   }, []);
 
-  return (
-    <section className="section section-timeline" id="timeline">
-      <div className="container-x">
-        <div className="timeline-head">
-          <Reveal>
-            <span className="section-eyebrow">
-              <span className="num">04</span> — The Countdown
-            </span>
-            <h2 className="section-title">
-              THE ROAD TO
-              <span className="line gold-text">ZERO HOUR.</span>
-            </h2>
-            <p className="section-lede">
-              Every great night has a beginning. Here is how the second edition
-              unfolds — from first sign-up to the final spotlight.
-            </p>
-          </Reveal>
+  useEffect(() => {
+    const list = listRef.current;
+    const fill = fillRef.current;
+    if (!list || !fill) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      gsap.set(fill, { scaleY: 1 });
+      return;
+    }
 
-          <Reveal delay={140}>
-            <div className="timeline-countdown" aria-label="Time remaining until Zero Hour">
-              <span className="cd-label">Zero Hour approaches in</span>
-              <div className="cd-cell">
-                <strong>{time.days}</strong>
-                <span>Days</span>
-              </div>
-              <div className="cd-cell">
-                <strong>{time.hours}</strong>
-                <span>Hours</span>
-              </div>
-              <div className="cd-cell">
-                <strong>{time.mins}</strong>
-                <span>Minutes</span>
-              </div>
-              <div className="cd-cell">
-                <strong>{time.secs}</strong>
-                <span>Seconds</span>
-              </div>
-            </div>
+    const tween = gsap.to(fill, {
+      scaleY: 1,
+      ease: "none",
+      scrollTrigger: {
+        trigger: list,
+        start: "top 75%",
+        end: "bottom 65%",
+        scrub: 0.5,
+      },
+    });
+    return () => {
+      tween.scrollTrigger?.kill();
+      tween.kill();
+    };
+  }, []);
+
+  return (
+    <section
+      className="band band-dark sheet-top sheet-overlap"
+      id="timeline"
+      data-surface="dark"
+    >
+      <div className="wrap">
+        <div className="timeline-head">
+          <Reveal className="timeline-head-left">
+            <span className="label">
+              <span className="label-dot" /> 04 — The Countdown
+            </span>
+            <h2 className="h2 star-hover-parent" style={{ marginTop: 18 }}>
+              The road to{" "}
+              <span className="kw accent-dark">zero hour.</span>{" "}
+              <span className="star-mark">
+                <Starburst size={30} />
+              </span>
+            </h2>
+          </Reveal>
+          <Reveal className="timeline-head-right" delay={100}>
+            <p className="body-copy">
+              Every great night has a beginning. Here is how the second edition
+              unfolds — from first sign-up to the final spotlight at NIT Patna.
+            </p>
           </Reveal>
         </div>
 
-        <div className="timeline-list">
+        {/* 5-Column Vertical-Hairline Live Clock Strip */}
+        <div className="clock-strip" aria-label="Time remaining until Zero Hour">
+          <div className="clock-cell">
+            <span className="clock-cell-label">Days</span>
+            <span className="clock-cell-num">{time.days}</span>
+          </div>
+          <div className="clock-cell">
+            <span className="clock-cell-label">Hours</span>
+            <span className="clock-cell-num">{time.hours}</span>
+          </div>
+          <div className="clock-cell">
+            <span className="clock-cell-label">Minutes</span>
+            <span className="clock-cell-num">{time.mins}</span>
+          </div>
+          <div className="clock-cell">
+            <span className="clock-cell-label">Seconds</span>
+            <span className="clock-cell-num is-accent">{time.secs}</span>
+          </div>
+          <div className="clock-cell">
+            <span className="clock-cell-label">NIT Patna Status</span>
+            <span className="clock-status-pill">
+              <i aria-hidden="true" /> Registrations Open
+            </span>
+          </div>
+        </div>
+
+        {/* Hairline Phase Rows with Scroll-Drawn Crimson Rail */}
+        <div ref={listRef} className="tl-wrap">
+          <div className="tl-rail" aria-hidden="true">
+            <div ref={fillRef} className="tl-rail-fill" />
+          </div>
           {TIMELINE.map((item, i) => (
-            <Reveal key={item.phase} delay={(i % 2) * 80}>
-              <div className="tl-item">
-                <div className="tl-card">
-                  <span className="tl-date">{item.date}</span>
-                  <div className="tl-phase">{item.phase}</div>
-                  <h3 className="tl-title">{item.title}</h3>
-                  <p className="tl-desc">{item.desc}</p>
+            <Reveal key={item.phase} delay={(i % 3) * 60}>
+              <div className="tl-row">
+                <span className="tl-phase">{item.phase}</span>
+                <span className="tl-date">{item.date}</span>
+                <div className="tl-content">
+                  <h3>{item.title}</h3>
+                  <p>{item.desc}</p>
                 </div>
-                <span className="tl-marker" aria-hidden="true" />
               </div>
             </Reveal>
           ))}

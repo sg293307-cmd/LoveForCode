@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { ArrowLeft, ArrowRight, CalendarDays, Check, MapPin, Users } from "lucide-react";
 import { TRACKS } from "@/lib/data";
+import { Starburst } from "./BrandShapes";
+import { MagneticButton } from "./MagneticButton";
 
 type StoredRegistration = {
   id: string;
@@ -46,10 +48,7 @@ export function RegisterForm() {
     }
   }, []);
 
-  const setField = <K extends keyof typeof EMPTY>(
-    key: K,
-    value: (typeof EMPTY)[K]
-  ) => {
+  const setField = <K extends keyof typeof EMPTY>(key: K, value: (typeof EMPTY)[K]) => {
     setForm((prev) => ({ ...prev, [key]: value }));
   };
 
@@ -64,7 +63,7 @@ export function RegisterForm() {
       !form.college.trim() ||
       !form.teamName.trim()
     ) {
-      setError("Please fill in every field so we can reach you.");
+      setError("Please fill in every required field so we can reach you.");
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
@@ -82,9 +81,7 @@ export function RegisterForm() {
 
     setSubmitting(true);
     window.setTimeout(() => {
-      const id = `LFC-${String(
-        1000 + Math.floor(Math.random() * 9000)
-      )}`;
+      const id = `LFC-${String(1000 + Math.floor(Math.random() * 9000))}`;
       const record: StoredRegistration = {
         id,
         fullName: form.fullName.trim(),
@@ -96,7 +93,7 @@ export function RegisterForm() {
       try {
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify(record));
       } catch {
-        /* storage may be unavailable; still show success */
+        /* ignore */
       }
       setSaved(record);
       setSubmitting(false);
@@ -116,41 +113,43 @@ export function RegisterForm() {
   };
 
   return (
-    <div className="register-page">
-      <div className="container-x">
+    <div className="register-page" data-surface="dark">
+      <div className="wrap">
         <div className="register-grid">
           <div className="register-intro">
-            <span className="section-eyebrow">Registration · Zero Hour</span>
-            <h1 className="section-title">
-              CLAIM YOUR
-              <span className="script-gold">spot in the dark.</span>
+            <span className="label">
+              <span className="label-dot" /> Registration · Zero Hour
+            </span>
+            <h1 className="h1 star-hover-parent" style={{ marginTop: 18 }}>
+              Claim your{" "}
+              <span className="kw accent-dark">spot in the dark.</span>{" "}
+              <span className="star-mark">
+                <Starburst size={34} />
+              </span>
             </h1>
-            <p>
+            <p className="body-copy" style={{ marginTop: 22 }}>
               One form, one team, thirty-six hours. Tell us who you are and what
-              you want to build — we will take care of the rest, from mentors to
-              midnight chai.
+              you want to build — we&apos;ll take care of the rest, from mentors
+              to midnight chai.
             </p>
             <div className="register-meta">
               <div className="register-meta-row">
-                <span>
-                  <CalendarDays size={13} style={{ display: "inline", verticalAlign: "-2px", marginRight: 8 }} />
-                  Dates
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+                  <CalendarDays size={14} /> Dates
                 </span>
-                <strong>12 — 14 Feb 2027</strong>
+                <strong>12–14 Feb 2027</strong>
               </div>
               <div className="register-meta-row">
-                <span>
-                  <MapPin size={13} style={{ display: "inline", verticalAlign: "-2px", marginRight: 8 }} />
-                  Venue
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+                  <MapPin size={14} /> Venue
                 </span>
                 <strong>NIT Patna · Bihar</strong>
               </div>
               <div className="register-meta-row">
-                <span>
-                  <Users size={13} style={{ display: "inline", verticalAlign: "-2px", marginRight: 8 }} />
-                  Team size
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+                  <Users size={14} /> Team size
                 </span>
-                <strong>2 — 4 members</strong>
+                <strong>2–4 members</strong>
               </div>
               <div className="register-meta-row">
                 <span>Last date</span>
@@ -159,36 +158,41 @@ export function RegisterForm() {
             </div>
           </div>
 
-          <div className="register-panel">
+          <div className="register-panel band-paper" data-surface="paper">
             <div className="register-panel-head">
               <h2>{saved ? "You're in." : "Team Registration"}</h2>
-              <span>{saved ? "Confirmed" : "Zero Hour · 2.0"}</span>
+              <span className="label">{saved ? "Confirmed" : "Zero Hour · 2.0"}</span>
             </div>
 
             {saved ? (
               <div className="reg-success" aria-live="polite">
                 <span className="success-mark">
-                  <Check size={26} strokeWidth={2} />
+                  <Check size={26} strokeWidth={2.2} />
                 </span>
-                <h3>See you at Zero Hour, {saved.fullName.split(" ")[0]}.</h3>
-                <p>
+                <h3 className="h2" style={{ fontSize: "clamp(1.8rem, 3vw, 2.6rem)" }}>
+                  See you at Zero Hour, {saved.fullName.split(" ")[0]}.
+                </h3>
+                <p className="body-copy">
                   Your spot for <strong>{saved.teamName}</strong> in{" "}
-                  <strong>{saved.track}</strong> is locked in. We have sent the
-                  confirmation details to {saved.email}. Keep your team ID safe —
-                  you will need it for updates and check-in.
+                  <strong>{saved.track}</strong> is locked in. Confirmation
+                  details were recorded for {saved.email}. Keep your team ID
+                  safe for updates and check-in.
                 </p>
                 <div className="reg-success-id">{saved.id}</div>
                 <div className="reg-success-actions">
-                  <a href="/#id-card" className="btn btn-gold">
-                    Make your ID Card <ArrowRight size={15} />
-                  </a>
-                  <Link href="/" className="btn btn-outline">
-                    <ArrowLeft size={15} /> Back to home
-                  </Link>
+                  <MagneticButton as="a" href="/#id-card" variant="primary">
+                    Make your ID Card
+                  </MagneticButton>
+                  <MagneticButton as="link" href="/" variant="outline-dark" arrow={false}>
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+                      <ArrowLeft size={16} /> Back to home
+                    </span>
+                  </MagneticButton>
                 </div>
                 <button
                   type="button"
                   className="demo-id"
+                  style={{ color: "var(--ink-dark)", borderColor: "var(--line-light-strong)" }}
                   onClick={registerAnother}
                 >
                   Register another team
@@ -306,14 +310,18 @@ export function RegisterForm() {
                   </div>
                 ) : null}
 
-                <button
+                <MagneticButton
                   type="submit"
-                  className="btn btn-gold reg-submit"
+                  variant="primary"
                   disabled={submitting}
+                  className="reg-submit"
+                  arrow={false}
                 >
-                  {submitting ? "Locking your spot…" : "Complete Registration"}
-                  {submitting ? null : <ArrowRight size={15} />}
-                </button>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+                    {submitting ? "Locking your spot…" : "Complete Registration"}
+                    {submitting ? null : <ArrowRight size={16} />}
+                  </span>
+                </MagneticButton>
               </form>
             )}
           </div>

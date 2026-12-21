@@ -1,38 +1,34 @@
 import type { Metadata, Viewport } from "next";
 import {
-  Anton,
-  Cormorant_Garamond,
-  Pinyon_Script,
+  Bricolage_Grotesque,
+  Fraunces,
   Space_Grotesk,
 } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/Nav";
+import { SmoothScroll } from "@/components/SmoothScroll";
+import { CustomCursor } from "@/components/CustomCursor";
+import { PageLoader } from "@/components/PageLoader";
 
-const anton = Anton({
-  weight: "400",
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-anton",
+  weight: ["300", "400", "500", "600", "700", "800"],
+  variable: "--font-bricolage",
+  display: "swap",
+});
+
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  weight: ["400", "500", "600"],
+  variable: "--font-fraunces",
   display: "swap",
 });
 
 const grotesk = Space_Grotesk({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-grotesk",
-  display: "swap",
-});
-
-const pinyon = Pinyon_Script({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-script",
-  display: "swap",
-});
-
-const cormorant = Cormorant_Garamond({
-  weight: ["500", "600"],
-  style: ["normal", "italic"],
-  subsets: ["latin"],
-  variable: "--font-serif",
   display: "swap",
 });
 
@@ -57,7 +53,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#070203",
+  themeColor: "#0B0305",
   width: "device-width",
   initialScale: 1,
 };
@@ -70,9 +66,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${anton.variable} ${grotesk.variable} ${pinyon.variable} ${cormorant.variable}`}
+      className={`${bricolage.variable} ${fraunces.variable} ${grotesk.variable}`}
     >
       <body>
+        <PageLoader />
+        <SmoothScroll />
+        <CustomCursor />
         <Nav />
         {children}
         <div className="grain-overlay" aria-hidden="true" />

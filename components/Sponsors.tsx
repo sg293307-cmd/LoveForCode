@@ -11,6 +11,8 @@ import {
   Sun,
 } from "lucide-react";
 import { SPONSORS, type Sponsor } from "@/lib/data";
+import { Starburst } from "./BrandShapes";
+import { MagneticButton } from "./MagneticButton";
 import { Reveal } from "./Reveal";
 
 const ICONS = {
@@ -25,7 +27,7 @@ const ICONS = {
   stack: Layers,
 } as const;
 
-function SponsorTile({
+function SponsorCell({
   sponsor,
   title = false,
 }: {
@@ -33,18 +35,13 @@ function SponsorTile({
   title?: boolean;
 }) {
   const Icon = ICONS[sponsor.icon];
-  const nameClass =
-    sponsor.style === "serif"
-      ? "sponsor-logo-name serif"
-      : sponsor.style === "display"
-        ? "sponsor-logo-name display"
-        : "sponsor-logo-name";
-
   return (
-    <div className={`sponsor-tile ${title ? "is-title" : ""}`}>
+    <div className={`sponsor-cell ${title ? "is-title" : ""}`}>
       <div className="sponsor-logo">
-        <Icon size={title ? 36 : 24} strokeWidth={1.4} aria-hidden="true" />
-        <span className={nameClass}>{sponsor.name}</span>
+        <Icon size={title ? 34 : 22} strokeWidth={1.5} aria-hidden="true" />
+        <span className={`sponsor-name ${sponsor.style === "serif" ? "serif" : ""}`}>
+          {sponsor.name}
+        </span>
       </div>
       <small>{sponsor.tier}</small>
     </div>
@@ -53,80 +50,74 @@ function SponsorTile({
 
 export function Sponsors() {
   return (
-    <section className="section section-sponsors" id="sponsors">
-      <div className="container-x">
+    <section
+      className="band band-paper sponsors-band sheet-bottom"
+      id="sponsors"
+      data-surface="paper"
+    >
+      <div className="wrap">
         <div className="sponsors-head">
-          <Reveal>
-            <span className="section-eyebrow">
-              <span className="num">08</span> — The Enablers
+          <Reveal className="sponsors-head-left">
+            <span className="label">
+              <span className="label-dot" /> 08 — The Enablers
             </span>
-            <h2 className="section-title">
-              POWERED BY THE
-              <span className="line gold-text">BEST IN THE ROOM.</span>
+            <h2 className="h2 star-hover-parent" style={{ marginTop: 18 }}>
+              Powered by the{" "}
+              <span className="kw accent-paper">best in the room.</span>{" "}
+              <span className="star-mark">
+                <Starburst size={28} />
+              </span>
             </h2>
-            <p className="section-lede">
+          </Reveal>
+          <Reveal className="sponsors-head-right" delay={100}>
+            <p className="body-copy">
               Zero Hour runs on the generosity of companies and communities who
-              believe the next great build is already out there. Here are the
-              ones keeping the lights on.
+              believe the next great build is already out there.
             </p>
           </Reveal>
         </div>
 
-        <div className="sponsor-tier">
-          <Reveal>
-            <div className="sponsor-tier-label">Title &amp; Powered By</div>
-          </Reveal>
-          <div className="sponsor-grid tier-title">
-            {SPONSORS.title.map((sponsor, i) => (
-              <Reveal key={sponsor.name} delay={i * 90}>
-                <SponsorTile sponsor={sponsor} title />
-              </Reveal>
-            ))}
-          </div>
+        <div className="sponsor-tier-label">Title &amp; Powered By</div>
+        <div className="sponsor-matrix tier-title">
+          {SPONSORS.title.map((sponsor) => (
+            <SponsorCell key={sponsor.name} sponsor={sponsor} title />
+          ))}
         </div>
 
-        <div className="sponsor-tier">
-          <Reveal>
-            <div className="sponsor-tier-label">Gold Partners</div>
-          </Reveal>
-          <div className="sponsor-grid tier-gold">
-            {SPONSORS.gold.map((sponsor, i) => (
-              <Reveal key={sponsor.name} delay={i * 80}>
-                <SponsorTile sponsor={sponsor} />
-              </Reveal>
-            ))}
-          </div>
+        <div className="sponsor-tier-label">Gold Partners</div>
+        <div className="sponsor-matrix tier-gold">
+          {SPONSORS.gold.map((sponsor) => (
+            <SponsorCell key={sponsor.name} sponsor={sponsor} />
+          ))}
         </div>
 
-        <div className="sponsor-tier">
-          <Reveal>
-            <div className="sponsor-tier-label">Community &amp; Tooling</div>
-          </Reveal>
-          <div className="sponsor-grid tier-community">
-            {SPONSORS.community.map((sponsor, i) => (
-              <Reveal key={sponsor.name} delay={i * 60}>
-                <SponsorTile sponsor={sponsor} />
-              </Reveal>
-            ))}
-          </div>
+        <div className="sponsor-tier-label">Community &amp; Tooling</div>
+        <div className="sponsor-matrix tier-community">
+          {SPONSORS.community.map((sponsor) => (
+            <SponsorCell key={sponsor.name} sponsor={sponsor} />
+          ))}
         </div>
 
-        <Reveal delay={100}>
+        <Reveal delay={90}>
           <div className="sponsor-cta">
             <div>
-              <h3>Want your name in lights?</h3>
-              <p>
+              <h3 className="h3">Want your name in lights?</h3>
+              <p className="body-copy" style={{ marginTop: 8 }}>
                 Reach hundreds of India&apos;s sharpest student builders for
-                thirty-six hours straight. We have title, gold and community
-                packages — and we are happy to tailor one.
+                thirty-six hours straight. Title, gold and community packages
+                available.
               </p>
             </div>
-            <a
+            <MagneticButton
+              as="a"
               href="mailto:sponsorship@loveforcode.in?subject=Love%20For%20Code%202.0%20Sponsorship"
-              className="btn btn-outline"
+              variant="outline-dark"
+              arrow={false}
             >
-              Become a Sponsor <ArrowRight size={15} />
-            </a>
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+                Become a Sponsor <ArrowRight size={16} />
+              </span>
+            </MagneticButton>
           </div>
         </Reveal>
       </div>

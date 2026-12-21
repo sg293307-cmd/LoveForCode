@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
 import { toPng } from "html-to-image";
 import { Download, RotateCcw, Upload } from "lucide-react";
 import { TRACKS } from "@/lib/data";
-import { Reveal } from "./Reveal";
+import { Starburst } from "./BrandShapes";
 import { IdCardArt, computeSerial } from "./IdCardArt";
+import { MagneticButton } from "./MagneticButton";
+import { Reveal } from "./Reveal";
 
 const CARD_W = 1080;
 const CARD_H = 1500;
@@ -65,6 +67,26 @@ export function IdCardSection() {
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
+
+  const onTiltMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (!window.matchMedia("(pointer: fine)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const el = wrapRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    el.style.transform = `perspective(900px) rotateY(${(nx * 10).toFixed(2)}deg) rotateX(${(-ny * 8).toFixed(2)}deg) translateY(-4px)`;
+  };
+
+  const onTiltLeave = () => {
+    if (!wrapRef.current) return;
+    wrapRef.current.style.transition = "transform 0.65s cubic-bezier(0.16, 1, 0.3, 1)";
+    wrapRef.current.style.transform = "";
+    window.setTimeout(() => {
+      if (wrapRef.current) wrapRef.current.style.transition = "";
+    }, 660);
+  };
 
   const onPhoto = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -130,26 +152,33 @@ export function IdCardSection() {
   };
 
   return (
-    <section className="section section-idcard" id="id-card">
-      <div className="container-x">
+    <section
+      className="band band-paper sheet-top sheet-overlap"
+      id="id-card"
+      data-surface="paper"
+    >
+      <div className="wrap">
         <div className="idcard-grid">
           <div className="idcard-copy">
             <Reveal>
-              <span className="section-eyebrow">
-                <span className="num">05</span> — Your Pass
+              <span className="label">
+                <span className="label-dot" /> 05 — Your Pass
               </span>
-              <h2 className="section-title">
-                THE ID CARD
-                <span className="script-gold">of the night.</span>
+              <h2 className="h2 star-hover-parent" style={{ marginTop: 18 }}>
+                The ID card{" "}
+                <span className="kw accent-paper">of the night.</span>{" "}
+                <span className="star-mark">
+                  <Starburst size={28} />
+                </span>
               </h2>
-              <p className="section-lede">
+              <p className="body-copy" style={{ marginTop: 18 }}>
                 Every legend needs a face. Type in your details, upload a photo
-                and walk away with a Zero Hour participant pass — straight out of
-                the poster, ready for your feed.
+                and walk away with a Zero Hour participant pass — ready for your
+                feed.
               </p>
             </Reveal>
 
-            <Reveal delay={120}>
+            <Reveal delay={100}>
               <div className="idcard-form">
                 <div className="field">
                   <label htmlFor="idc-name">Full name</label>
@@ -210,40 +239,47 @@ export function IdCardSection() {
                     accept="image/*"
                     onChange={onPhoto}
                   />
-                  {photoError ? (
-                    <span className="field-error">{photoError}</span>
-                  ) : null}
+                  {photoError ? <span className="field-error">{photoError}</span> : null}
                 </div>
 
                 <div className="idcard-actions">
-                  <button
-                    type="button"
-                    className="btn btn-gold"
+                  <MagneticButton
+                    variant="primary"
                     onClick={download}
                     disabled={exporting}
+                    arrow={false}
                   >
-                    {exporting ? "Rendering…" : "Download ID Card"}
-                    {exporting ? null : <Download size={15} />}
-                  </button>
-                  <button type="button" className="btn btn-outline" onClick={reset}>
-                    Reset <RotateCcw size={14} />
-                  </button>
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+                      {exporting ? "Rendering…" : "Download ID Card"}
+                      {exporting ? null : <Download size={16} />}
+                    </span>
+                  </MagneticButton>
+                  <MagneticButton variant="outline-dark" onClick={reset} arrow={false}>
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+                      Reset <RotateCcw size={15} />
+                    </span>
+                  </MagneticButton>
                 </div>
-                {exportError ? (
-                  <span className="field-error">{exportError}</span>
-                ) : null}
+                {exportError ? <span className="field-error">{exportError}</span> : null}
                 <span className="idcard-hint">
-                  <Upload size={11} style={{ display: "inline", verticalAlign: "-1px", marginRight: 6 }} />
-                  Exports as a 1080 × 1500 high-resolution PNG. Portrait or square
-                  photos look best.
+                  <Upload
+                    size={12}
+                    style={{ display: "inline", verticalAlign: "-2px", marginRight: 6 }}
+                  />
+                  Exports as a 1080 × 1500 PNG. Portrait or square photos look best.
                 </span>
               </div>
             </Reveal>
           </div>
 
-          <Reveal delay={140} className="idcard-preview-wrap">
-            <div className="idcard-spotlight" aria-hidden="true" />
-            <div className="idcard-stage-wrap" ref={wrapRef}>
+          <Reveal delay={120} className="idcard-preview-wrap">
+            <div
+              className="idcard-stage-wrap"
+              ref={wrapRef}
+              onPointerMove={onTiltMove}
+              onPointerLeave={onTiltLeave}
+              data-cursor="Tilt"
+            >
               <div className="idcard-scaler">
                 <IdCardArt
                   data={cardData}
@@ -254,9 +290,7 @@ export function IdCardSection() {
                 />
               </div>
             </div>
-            <div className="idcard-preview-caption">
-              Live preview · 1080 × 1500
-            </div>
+            <div className="idcard-preview-caption">Live preview · 1080 × 1500</div>
           </Reveal>
         </div>
       </div>
