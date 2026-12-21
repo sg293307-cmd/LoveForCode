@@ -2,65 +2,68 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { ArrowUpRight, Minus, Plus } from "lucide-react";
+import { useState } from "react";
+import { ArrowUpRight, X } from "lucide-react";
 import { TRACKS } from "@/lib/data";
-import { Starburst, TrackBadge } from "./BrandShapes";
+import { Starburst } from "./BrandShapes";
 import { Reveal } from "./Reveal";
 
 const TRACK_VISUALS: Record<
   (typeof TRACKS)[number]["icon"],
-  { image: string; color: string; keywords: string[] }
+  {
+    image: string;
+    color: string;
+    keywords: string[];
+    spine: string;
+    position: string;
+  }
 > = {
   ai: {
     image: "/images/theme-agents.jpg",
     color: "#FF9EB4",
     keywords: ["Agents", "Vision", "RAG"],
+    spine: "AI / ML",
+    position: "center 38%",
   },
   web: {
     image: "/images/theme-time.jpg",
     color: "#F2CD7C",
     keywords: ["Realtime", "Local-First", "UX"],
+    spine: "Web & App",
+    position: "center 50%",
   },
   cyber: {
     image: "/images/theme-shadow.jpg",
     color: "#F4B6A8",
     keywords: ["Defense", "Crypto", "Zero-Trust"],
+    spine: "Cyber",
+    position: "center 46%",
   },
   fintech: {
-    image: "/images/poster-lfc.jpg",
+    image: "/images/about-crowd.jpg",
     color: "#C9A4C4",
     keywords: ["Payments", "Rails", "DeFi"],
+    spine: "Fintech",
+    position: "center 54%",
   },
   health: {
     image: "/images/theme-human.jpg",
     color: "#8ED19A",
     keywords: ["Diagnostics", "Edge Care", "Access"],
+    spine: "Health",
+    position: "center 30%",
   },
   open: {
     image: "/images/about-hall.jpg",
     color: "#E82342",
     keywords: ["Hardware", "Space", "Climate"],
+    spine: "Open",
+    position: "center 52%",
   },
 };
 
-const CYCLE_MS = 5200;
-
 export function Tracks() {
-  const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
-
-  useEffect(() => {
-    if (paused) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setInterval(() => {
-      setActive((prev) => (prev + 1) % TRACKS.length);
-    }, CYCLE_MS);
-    return () => window.clearInterval(id);
-  }, [paused]);
-
-  const current = TRACKS[active];
-  const currentMeta = TRACK_VISUALS[current.icon];
+  const [active, setActive] = useState<number | null>(0);
 
   return (
     <section
@@ -91,156 +94,89 @@ export function Tracks() {
           </Reveal>
         </div>
 
-        <div
-          className="tracks-split"
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
-        >
-          {/* Left: Hairline Accordion */}
-          <div className="tracks-accordion" role="tablist" aria-label="Hackathon tracks">
+        <Reveal delay={140} y={40}>
+          <div className="tracks-rail" role="list" aria-label="Hackathon tracks">
             {TRACKS.map((track, idx) => {
-              const isOpen = idx === active;
+              const isOpen = active === idx;
               const meta = TRACK_VISUALS[track.icon];
+
               return (
-                <div key={track.index} className={`track-row ${isOpen ? "is-open" : ""}`}>
+                <article
+                  key={track.index}
+                  role="listitem"
+                  className={`track-panel ${isOpen ? "is-open" : ""}`}
+                  onMouseEnter={() => setActive(idx)}
+                  onFocus={() => setActive(idx)}
+                >
+                  <div className="track-panel-media" aria-hidden="true">
+                    <Image
+                      src={meta.image}
+                      alt=""
+                      fill
+                      sizes="(max-width: 900px) 100vw, 56vw"
+                      style={{ objectPosition: meta.position }}
+                    />
+                  </div>
+                  <div className="track-panel-scrim" aria-hidden="true" />
+
+                  <span className="track-panel-num" aria-hidden="true">
+                    {track.index}
+                  </span>
+
                   <button
                     type="button"
-                    role="tab"
-                    aria-selected={isOpen}
-                    className="track-trigger"
+                    className="track-panel-toggle"
+                    aria-expanded={isOpen}
+                    aria-label={`Show ${track.name} track`}
                     onClick={() => setActive(idx)}
-                  >
-                    <span className="track-trigger-left">
-                      <span className="track-badge-wrap">
-                        <TrackBadge variant={track.icon} size={40} />
-                      </span>
-                      <span className="track-title">{track.name}</span>
-                    </span>
-                    <span className="track-toggle-icon" aria-hidden="true">
-                      {isOpen ? <Minus size={17} strokeWidth={2.2} /> : <Plus size={17} strokeWidth={2.2} />}
-                    </span>
-                  </button>
+                  />
 
-                  <div className="track-panel">
-                    <div className="track-panel-inner">
-                      <div className="track-panel-body">
-                        <div className="track-tags">
-                          <span>TRACK {track.index}</span>
-                          {meta.keywords.map((kw) => (
-                            <span key={kw} style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
-                              <i>/</i> {kw}
-                            </span>
-                          ))}
-                        </div>
-                        <p className="track-desc">{track.desc}</p>
-                        <Link href="/register" className="lnk" style={{ alignSelf: "flex-start" }}>
-                          Register for this track <ArrowUpRight size={16} />
-                        </Link>
-                      </div>
+                  {isOpen ? (
+                    <button
+                      type="button"
+                      className="track-panel-close"
+                      aria-label={`Close ${track.name}`}
+                      onClick={() => setActive(null)}
+                    >
+                      <X size={21} strokeWidth={2} />
+                    </button>
+                  ) : null}
+
+                  <div className="track-panel-spine" aria-hidden="true">
+                    <span className="track-panel-spine-word">{meta.spine}</span>
+                    <span className="track-panel-plus">+</span>
+                  </div>
+
+                  <div
+                    className="track-panel-open"
+                    aria-hidden={!isOpen}
+                  >
+                    <div className="track-panel-open-inner">
+                      <span className="track-panel-kicker">
+                        <span
+                          className="track-panel-kicker-dot"
+                          style={{ background: meta.color }}
+                        />
+                        {meta.keywords.join(" · ")}
+                      </span>
+                      <h3 className="track-panel-title">{track.name}</h3>
+                      <p className="track-panel-desc">{track.desc}</p>
+                      <Link
+                        href="/register"
+                        className="track-panel-link"
+                        tabIndex={isOpen ? undefined : -1}
+                        data-cursor="Register"
+                      >
+                        Explore track
+                        <ArrowUpRight size={17} strokeWidth={2.2} />
+                      </Link>
                     </div>
                   </div>
-                </div>
+                </article>
               );
             })}
           </div>
-
-          {/* Right: Sticky Preview Card + Circular Selector Dots w/ Progress Ring */}
-          <div className="tracks-preview">
-            <Link
-              href="/register"
-              className="preview-card"
-              style={{ display: "block" }}
-              data-cursor="Enter"
-            >
-              <div className="preview-media">
-                <Image
-                  key={current.index}
-                  src={currentMeta.image}
-                  alt={current.name}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 48vw"
-                />
-              </div>
-              <div className="preview-scrim" aria-hidden="true" />
-              <div className="preview-top">
-                <span className="preview-pill">
-                  <span
-                    style={{
-                      width: 8,
-                      height: 8,
-                      borderRadius: "50%",
-                      background: currentMeta.color,
-                    }}
-                  />
-                  Track {current.index} / 06
-                </span>
-              </div>
-              <div className="preview-bottom">
-                <div className="preview-copy">
-                  <small>{currentMeta.keywords.join(" · ")}</small>
-                  <h3>{current.name}</h3>
-                </div>
-                <span className="preview-fab" aria-hidden="true">
-                  <ArrowUpRight size={22} strokeWidth={2.2} />
-                </span>
-              </div>
-            </Link>
-
-            <div className="preview-dots" aria-label="Select track preview">
-              {TRACKS.map((track, idx) => {
-                const isActive = idx === active;
-                const color = TRACK_VISUALS[track.icon].color;
-                return (
-                  <button
-                    key={track.index}
-                    type="button"
-                    className={`preview-dot-btn ${isActive ? "is-active" : ""}`}
-                    aria-label={`Show ${track.name}`}
-                    onClick={() => setActive(idx)}
-                  >
-                    <svg className="preview-dot-ring" viewBox="0 0 48 48" aria-hidden="true">
-                      <circle
-                        cx="24"
-                        cy="24"
-                        r="22"
-                        fill="none"
-                        stroke="rgba(22,5,9,0.12)"
-                        strokeWidth="2"
-                      />
-                      {isActive ? (
-                        <circle
-                          key={`${active}-${paused}`}
-                          cx="24"
-                          cy="24"
-                          r="22"
-                          fill="none"
-                          stroke="#C1122C"
-                          strokeWidth="2.2"
-                          strokeDasharray="138.2"
-                          strokeDashoffset={paused ? "0" : "138.2"}
-                          strokeLinecap="round"
-                        >
-                          {!paused ? (
-                            <animate
-                              attributeName="stroke-dashoffset"
-                              from="138.2"
-                              to="0"
-                              dur={`${CYCLE_MS}ms`}
-                              fill="freeze"
-                            />
-                          ) : null}
-                        </circle>
-                      ) : null}
-                    </svg>
-                    <span className="preview-dot-core" style={{ background: color }}>
-                      {track.index}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
