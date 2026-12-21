@@ -1,15 +1,30 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useEffect, useState } from "react";
 import { EVENT_START, TIMELINE } from "@/lib/data";
 import { Starburst } from "./BrandShapes";
+import { HelixTimeline, type HelixTimelineEvent } from "./HelixTimeline";
 import { Reveal } from "./Reveal";
 
-gsap.registerPlugin(ScrollTrigger);
-
 type TimeLeft = { days: string; hours: string; mins: string; secs: string };
+
+const PHASE_IMAGES = [
+  "/images/poster-lfc.jpg",
+  "/images/theme-time.jpg",
+  "/images/theme-agents.jpg",
+  "/images/theme-shadow.jpg",
+  "/images/about-crowd.jpg",
+  "/images/about-hall.jpg",
+];
+
+const HELIX_EVENTS: HelixTimelineEvent[] = TIMELINE.map((item, idx) => ({
+  id: item.phase,
+  phase: item.phase,
+  date: item.date,
+  title: item.title,
+  desc: item.desc,
+  image: PHASE_IMAGES[idx % PHASE_IMAGES.length],
+}));
 
 function pad(value: number) {
   return String(Math.max(0, value)).padStart(2, "0");
@@ -35,8 +50,6 @@ export function Timeline() {
     mins: "--",
     secs: "--",
   });
-  const listRef = useRef<HTMLDivElement>(null);
-  const fillRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setTime(getTimeLeft());
@@ -44,34 +57,9 @@ export function Timeline() {
     return () => window.clearInterval(id);
   }, []);
 
-  useEffect(() => {
-    const list = listRef.current;
-    const fill = fillRef.current;
-    if (!list || !fill) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      gsap.set(fill, { scaleY: 1 });
-      return;
-    }
-
-    const tween = gsap.to(fill, {
-      scaleY: 1,
-      ease: "none",
-      scrollTrigger: {
-        trigger: list,
-        start: "top 75%",
-        end: "bottom 65%",
-        scrub: 0.5,
-      },
-    });
-    return () => {
-      tween.scrollTrigger?.kill();
-      tween.kill();
-    };
-  }, []);
-
   return (
     <section
-      className="band band-dark sheet-top sheet-overlap"
+      className="band band-dark sheet-top sheet-overlap timeline-helix-section"
       id="timeline"
       data-surface="dark"
     >
@@ -91,8 +79,8 @@ export function Timeline() {
           </Reveal>
           <Reveal className="timeline-head-right" delay={100}>
             <p className="body-copy">
-              Every great night has a beginning. Here is how the second edition
-              unfolds — from first sign-up to the final spotlight at NIT Patna.
+              Every great night has a beginning. Scroll through the orbital
+              timeline — from first sign-up to the final spotlight at NIT Patna.
             </p>
           </Reveal>
         </div>
@@ -122,26 +110,10 @@ export function Timeline() {
             </span>
           </div>
         </div>
-
-        {/* Hairline Phase Rows with Scroll-Drawn Crimson Rail */}
-        <div ref={listRef} className="tl-wrap">
-          <div className="tl-rail" aria-hidden="true">
-            <div ref={fillRef} className="tl-rail-fill" />
-          </div>
-          {TIMELINE.map((item, i) => (
-            <Reveal key={item.phase} delay={(i % 3) * 60}>
-              <div className="tl-row">
-                <span className="tl-phase">{item.phase}</span>
-                <span className="tl-date">{item.date}</span>
-                <div className="tl-content">
-                  <h3>{item.title}</h3>
-                  <p>{item.desc}</p>
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
       </div>
+
+      {/* 3D Cylindrical Helix Ribbon Timeline */}
+      <HelixTimeline events={HELIX_EVENTS} />
     </section>
   );
 }

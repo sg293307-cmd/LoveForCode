@@ -862,6 +862,269 @@
   color: var(--ink-light-2);
 }
 
+/* ═══════════════════════════════════════════════════════
+   04b. 3D HELIX RIBBON TIMELINE (Three.js + Dark Grid)
+   ═══════════════════════════════════════════════════════ */
+
+.timeline-helix-section {
+  padding-bottom: 0;
+}
+
+.helix-track {
+  position: relative;
+  width: 100%;
+  height: 240svh;
+  background: var(--void);
+}
+
+.helix-track.is-mobile {
+  height: auto;
+}
+
+.helix-stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  isolation: isolate;
+}
+
+.helix-track.is-mobile .helix-stage {
+  position: relative;
+  height: 78svh;
+  min-height: 540px;
+}
+
+/* Quiet dark dot-grid background matching Love For Code dark palette */
+.helix-bg-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: var(--void);
+  background-image:
+    radial-gradient(rgba(246, 238, 228, 0.14) 1px, transparent 1px),
+    linear-gradient(rgba(246, 238, 228, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(246, 238, 228, 0.03) 1px, transparent 1px);
+  background-size: 32px 32px, 128px 128px, 128px 128px;
+  background-position: center center;
+}
+
+.helix-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 52% 46% at 50% 48%, rgba(193, 18, 44, 0.16) 0%, transparent 64%),
+    radial-gradient(ellipse 72% 72% at 50% 50%, transparent 38%, rgba(11, 3, 5, 0.92) 100%),
+    linear-gradient(180deg, rgba(11, 3, 5, 0.9) 0%, transparent 16%, transparent 78%, rgba(11, 3, 5, 0.96) 100%);
+}
+
+.helix-canvas-host {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  touch-action: pan-y;
+  cursor: pointer;
+}
+
+.helix-canvas-host canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Crisp 2D HTML Overlay */
+.helix-overlay {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding: 0 var(--m) clamp(28px, 4vw, 52px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  pointer-events: none;
+}
+
+.helix-overlay-card {
+  max-width: 460px;
+  padding: 20px 24px;
+  border-radius: 20px;
+  background: rgba(15, 4, 8, 0.8);
+  border: 1px solid rgba(251, 245, 238, 0.16);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  pointer-events: all;
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.8);
+}
+
+.helix-overlay-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.helix-pill {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--crimson);
+  color: #fffaf5;
+  font-family: var(--f-label);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.helix-date {
+  font-family: var(--f-label);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--goldlight);
+}
+
+.helix-title {
+  margin: 12px 0 0;
+  font-family: var(--f-sans);
+  font-weight: 600;
+  font-size: clamp(1.35rem, 2.2vw, 1.95rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--ink-light);
+}
+
+.helix-desc {
+  margin: 8px 0 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink-light-2);
+}
+
+.helix-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  pointer-events: all;
+}
+
+.helix-progress {
+  font-family: var(--f-label);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--ink-light);
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(15, 4, 8, 0.72);
+  border: 1px solid var(--line-dark);
+  backdrop-filter: blur(12px);
+}
+
+.helix-nav-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.helix-hint {
+  position: absolute;
+  top: clamp(20px, 3vw, 32px);
+  right: var(--m);
+  z-index: 4;
+  font-family: var(--f-label);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-light-3);
+  pointer-events: none;
+}
+
+/* WebGL Fallback vertical list */
+.helix-fallback {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding: 0 var(--m) var(--sec);
+  border-top: 1px solid var(--line-dark);
+}
+.helix-fallback-row {
+  display: grid;
+  grid-template-columns: 56px 200px 1fr;
+  gap: 20px;
+  padding-block: 24px;
+  border-bottom: 1px solid var(--line-dark);
+  align-items: baseline;
+}
+.helix-fallback-index {
+  font-family: var(--f-label);
+  font-size: 12px;
+  color: var(--crimson-bright);
+}
+.helix-fallback-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.helix-fallback-phase {
+  font-family: var(--f-label);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-light-3);
+}
+.helix-fallback-date {
+  font-family: var(--f-label);
+  font-size: 12px;
+  color: var(--goldlight);
+}
+.helix-fallback-copy h3 {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 500;
+}
+.helix-fallback-copy p {
+  margin: 6px 0 0;
+  color: var(--ink-light-2);
+}
+
+@media (max-width: 900px) {
+  .helix-overlay {
+    flex-direction: column;
+    align-items: stretch;
+    padding-bottom: 24px;
+    gap: 14px;
+  }
+  .helix-overlay-card {
+    max-width: none;
+    padding: 16px 18px;
+  }
+  .helix-controls {
+    justify-content: space-between;
+  }
+  .helix-hint {
+    right: auto;
+    left: var(--m);
+    top: 16px;
+  }
+  .helix-fallback-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
 /* Responsive adjustments */
 @media (max-width: 1024px) {
   .tracks-head-left,
