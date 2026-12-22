@@ -73,7 +73,10 @@ export function SmoothScroll() {
       const dest = document.querySelector(hash);
       if (!dest) return;
       event.preventDefault();
-      lenis.scrollTo(dest as HTMLElement, { offset: -72, duration: 1.05 });
+      // Sticky-stage bands pad for the fixed nav themselves and cancel the
+      // root `scroll-padding-top` via `scroll-margin-top`, so land flush.
+      const offset = dest.hasAttribute("data-sticky-top") ? 0 : -72;
+      lenis.scrollTo(dest as HTMLElement, { offset, duration: 1.05 });
     };
     document.addEventListener("click", onAnchorClick);
 
