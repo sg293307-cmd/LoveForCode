@@ -19,14 +19,14 @@ export type HelixTimelineEvent = {
 
 /* ── Tweakable Constants ─────────────────────────────────── */
 const HELIX_CONFIG = {
-  radiusDesktop: 3.25,
+  radiusDesktop: 3.35,
   radiusMobile: 2.55,
   panelHeightDesktop: 1.22,
   panelHeightMobile: 0.98,
-  thetaLengthDesktop: 0.96, // radians (~55° curved arc per panel)
-  thetaLengthMobile: 1.02,
-  angleStep: 0.84,          // radians (~48° orbit step between panels)
-  helixPitch: 1.28,         // vertical drop per panel in world units
+  thetaLengthDesktop: 0.86, // radians (~49° curved arc per panel)
+  thetaLengthMobile: 0.93,
+  angleStep: 0.94,           // radians (~57° orbit step between panels)
+  helixPitch: 1.48,         // vertical drop per panel in world units
   fov: 38,
   cameraZDesktop: 10.6,
   cameraZMobile: 11.6,
