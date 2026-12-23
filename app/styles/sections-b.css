@@ -641,10 +641,11 @@
   display: block;
   margin-top: 6px;
   font-family: var(--f-sans);
-  font-weight: 300;
-  font-size: clamp(1.85rem, 3vw, 2.8rem);
+  font-weight: 800;
+  font-stretch: 116%;
+  font-size: clamp(1.65rem, 2.6vw, 2.45rem);
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
 .dash-stat strong.is-accent { color: var(--goldlight); }

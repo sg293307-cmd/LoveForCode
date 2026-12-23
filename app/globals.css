@@ -62,18 +62,18 @@
   --petal-plum: #c9a4c4;
 
   /* Typography */
-  --f-sans: var(--font-bricolage), "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --f-display: var(--font-fraunces), "Fraunces", Georgia, serif;
-  --f-label: var(--font-grotesk), "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --f-sans: var(--font-archivo), "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --f-display: var(--font-archivo), "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --f-label: var(--font-archivo), "Archivo", ui-sans-serif, system-ui, sans-serif;
 
   /* Type Scale */
-  --t-h1: clamp(2.75rem, 1.6rem + 4.6vw, 6rem);
-  --t-h2: clamp(2.375rem, 1.55rem + 3.4vw, 5rem);
-  --t-h3: clamp(1.5rem, 1.2rem + 1.1vw, 2.25rem);
-  --t-h4: clamp(1.25rem, 1.1rem + 0.55vw, 1.625rem);
-  --t-lead: clamp(1.1875rem, 1.06rem + 0.45vw, 1.5rem);
-  --t-body: clamp(1.03125rem, 0.98rem + 0.2vw, 1.1875rem);
-  --t-stat: clamp(3.5rem, 1.8rem + 5vw, 7.6rem);
+  --t-h1: clamp(2.4rem, 1.35rem + 4vw, 5rem);
+  --t-h2: clamp(2.3rem, 1.35rem + 3.8vw, 4.8rem);
+  --t-h3: clamp(1.4rem, 1.1rem + 0.9vw, 2.05rem);
+  --t-h4: clamp(1.05rem, 0.96rem + 0.42vw, 1.32rem);
+  --t-lead: clamp(1.15rem, 1.04rem + 0.4vw, 1.42rem);
+  --t-body: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+  --t-stat: clamp(3.2rem, 1.7rem + 4.4vw, 6.6rem);
 
   /* Grid & Rhythm */
   --wrap: 1680px;
@@ -148,10 +148,28 @@ body {
   font-family: var(--f-sans);
   font-size: var(--t-body);
   line-height: 1.55;
+  text-transform: uppercase;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+}
+
+/* Paragraphs and free-form prose keep natural sentence case */
+p,
+.body-copy,
+.lead,
+input,
+textarea,
+select,
+option,
+.reg-error,
+.field-error,
+.idcard-hint,
+.reg-check span,
+.status-info-card span,
+.dash-scanning > span {
+  text-transform: none;
 }
 
 ::selection {
@@ -175,6 +193,10 @@ select,
 textarea {
   font: inherit;
   color: inherit;
+}
+
+button {
+  text-transform: uppercase;
 }
 
 ::-webkit-scrollbar {
@@ -250,60 +272,64 @@ textarea {
 .h1 {
   margin: 0;
   font-family: var(--f-sans);
-  font-weight: 500;
+  font-weight: 800;
+  font-stretch: 125%;
   font-size: var(--t-h1);
-  line-height: 0.98;
-  letter-spacing: -0.035em;
+  line-height: 0.9;
+  letter-spacing: -0.028em;
   text-wrap: balance;
 }
 
 .h2 {
   margin: 0;
   font-family: var(--f-sans);
-  font-weight: 500;
+  font-weight: 800;
+  font-stretch: 125%;
   font-size: var(--t-h2);
-  line-height: 1;
-  letter-spacing: -0.035em;
+  line-height: 0.92;
+  letter-spacing: -0.028em;
   text-wrap: balance;
 }
 
 .h3 {
   margin: 0;
   font-family: var(--f-sans);
-  font-weight: 500;
+  font-weight: 800;
+  font-stretch: 118%;
   font-size: var(--t-h3);
-  line-height: 1.06;
-  letter-spacing: -0.025em;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
 }
 
 .h4 {
   margin: 0;
   font-family: var(--f-sans);
-  font-weight: 500;
+  font-weight: 700;
+  font-stretch: 114%;
   font-size: var(--t-h4);
-  line-height: 1.2;
-  letter-spacing: -0.015em;
+  line-height: 1.14;
+  letter-spacing: -0.01em;
 }
 
-/* Expressive inline Fraunces keyword lock (matching reference rhythm) */
+/* Expressive inline keyword lock (Archivo italic expanded) */
 .kw {
   font-family: var(--f-display);
-  font-weight: 400;
+  font-weight: 700;
   font-style: italic;
+  font-stretch: 118%;
   font-size: 0.96em;
   line-height: 0;
-  letter-spacing: -0.01em;
-  font-variation-settings: "SOFT" 100, "WONK" 1;
+  letter-spacing: -0.018em;
 }
 
 .kw-roman {
   font-family: var(--f-display);
-  font-weight: 500;
+  font-weight: 700;
   font-style: normal;
+  font-stretch: 118%;
   font-size: 0.94em;
   line-height: 0;
-  letter-spacing: -0.02em;
-  font-variation-settings: "SOFT" 80, "WONK" 1;
+  letter-spacing: -0.015em;
 }
 
 .lead {
@@ -311,15 +337,16 @@ textarea {
   font-family: var(--f-sans);
   font-weight: 500;
   font-size: var(--t-lead);
-  line-height: 1.3;
-  letter-spacing: -0.012em;
+  line-height: 1.35;
+  letter-spacing: -0.008em;
   text-wrap: pretty;
 }
 
 .body-copy {
   margin: 0;
   font-size: var(--t-body);
-  line-height: 1.58;
+  font-weight: 400;
+  line-height: 1.55;
   max-width: 44ch;
 }
 
@@ -363,9 +390,9 @@ textarea {
   border-radius: 999px;
   border: 1px solid transparent;
   font-family: var(--f-sans);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
-  letter-spacing: -0.005em;
+  letter-spacing: 0.035em;
   line-height: 1;
   cursor: pointer;
   overflow: hidden;
@@ -378,7 +405,8 @@ textarea {
 .btn--sm {
   height: 44px;
   padding: 0 20px;
-  font-size: 14.5px;
+  font-size: 13px;
+  letter-spacing: 0.045em;
 }
 
 .btn::before {
@@ -489,9 +517,9 @@ textarea {
   gap: 8px;
   padding-bottom: 5px;
   font-family: var(--f-sans);
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.045em;
   border-bottom: 1px solid currentColor;
   transition: color 0.35s var(--ease), border-color 0.35s var(--ease), gap 0.45s var(--ease);
 }

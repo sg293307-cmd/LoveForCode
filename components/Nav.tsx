@@ -93,18 +93,18 @@ export function Nav() {
                 {link.label}
               </a>
             ))}
-            <div className="nav-cta-wrap">
-              <MagneticButton
-                as="link"
-                href="/register"
-                size="sm"
-                variant="primary"
-                className={yieldCta ? "nav-cta-ghost" : ""}
-              >
-                Register
-              </MagneticButton>
-            </div>
           </nav>
+          <div className="nav-cta-wrap">
+            <MagneticButton
+              as="link"
+              href="/register"
+              size="sm"
+              variant="primary"
+              className={yieldCta ? "nav-cta-ghost" : ""}
+            >
+              Register
+            </MagneticButton>
+          </div>
 
           <button
             type="button"

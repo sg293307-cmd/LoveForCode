@@ -153,21 +153,24 @@ function paintPanelCanvas(
   ctx.fillStyle = HELIX_CONFIG.colors.crimsonBright;
   ctx.fillRect(36, 36, 44, 4);
 
+  const uiFont =
+    getComputedStyle(document.body).fontFamily || "Archivo, sans-serif";
+
   // Subtle index + date watermark inside canvas (primary crisp copy lives in 2D HTML overlay)
   ctx.fillStyle = HELIX_CONFIG.colors.gold;
-  ctx.font = '600 22px "Space Grotesk", sans-serif';
+  ctx.font = `600 21px ${uiFont}`;
   ctx.textBaseline = "top";
   ctx.fillText(`${displayNumber}  ·  ${event.date.toUpperCase()}`, 96, 28);
 
   // Large muted editorial title along bottom edge
   ctx.fillStyle = "rgba(246, 238, 228, 0.94)";
-  ctx.font = '700 66px "Bricolage Grotesque", system-ui, sans-serif';
+  ctx.font = `800 62px ${uiFont}`;
   ctx.textBaseline = "bottom";
-  ctx.fillText(event.title, 36, h - 34, w - 72);
+  ctx.fillText(event.title.toUpperCase(), 36, h - 34, w - 72);
 
   // Top-right corner phase label
   ctx.fillStyle = "rgba(246, 238, 228, 0.56)";
-  ctx.font = '600 18px "Space Grotesk", sans-serif';
+  ctx.font = `600 18px ${uiFont}`;
   ctx.textAlign = "right";
   ctx.textBaseline = "top";
   ctx.fillText(event.phase.toUpperCase(), w - 36, 30);
