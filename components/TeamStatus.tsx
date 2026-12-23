@@ -4,7 +4,6 @@ import { useState } from "react";
 import { Check, Search } from "lucide-react";
 import { DEMO_IDS, DEMO_TEAMS, findTeam, type Team } from "@/lib/teams";
 import { TEAM_STAGES } from "@/lib/data";
-import { Starburst } from "./BrandShapes";
 import { MagneticButton } from "./MagneticButton";
 import { Reveal } from "./Reveal";
 
@@ -46,11 +45,8 @@ export function TeamStatus() {
             <span className="label">
               <span className="label-dot" /> 06 — Live Signal
             </span>
-            <h2 className="h2 star-hover-parent" style={{ marginTop: 18 }}>
-              Team <span className="kw accent-dark">status.</span>{" "}
-              <span className="star-mark">
-                <Starburst size={28} />
-              </span>
+            <h2 className="h2" style={{ marginTop: 18 }}>
+              Team <span className="kw accent-dark">status.</span>
             </h2>
           </Reveal>
           <Reveal className="status-head-right" delay={100}>

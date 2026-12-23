@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { Starburst } from "./BrandShapes";
 
 const TOP_WORDS = ["LOVE", "FOR", "CODE"];
 const SESSION_KEY = "lfc-zh-loader-seen";
@@ -63,16 +62,6 @@ export function PageLoader() {
           "-=0.26"
         )
         .to(
-          ".lfc-loader-star",
-          {
-            scale: 1,
-            rotate: 0,
-            duration: 0.68,
-            ease: "back.out(2.1)",
-          },
-          "-=0.45"
-        )
-        .to(
           {},
           { duration: 0.28 }
         )
@@ -117,9 +106,6 @@ export function PageLoader() {
         </div>
         <div className="lfc-loader-sub">
           <span className="lfc-loader-char">Zero Hour</span>
-          <span className="lfc-loader-star">
-            <Starburst size={34} />
-          </span>
         </div>
       </div>
     </div>

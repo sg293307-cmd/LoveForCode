@@ -11,7 +11,6 @@ import {
   Sun,
 } from "lucide-react";
 import { SPONSORS, type Sponsor } from "@/lib/data";
-import { Starburst } from "./BrandShapes";
 import { MagneticButton } from "./MagneticButton";
 import { Reveal } from "./Reveal";
 
@@ -58,14 +57,11 @@ export function Sponsors() {
         <div className="sponsors-head">
           <Reveal className="sponsors-head-left">
             <span className="label">
-              <span className="label-dot" /> 08 — The Enablers
+              <span className="label-dot" /> 07 — The Enablers
             </span>
-            <h2 className="h2 star-hover-parent" style={{ marginTop: 18 }}>
+            <h2 className="h2" style={{ marginTop: 18 }}>
               Powered by the{" "}
-              <span className="kw accent-dark">best in the room.</span>{" "}
-              <span className="star-mark">
-                <Starburst size={28} />
-              </span>
+              <span className="kw accent-dark">best in the room.</span>
             </h2>
           </Reveal>
           <Reveal className="sponsors-head-right" delay={100}>

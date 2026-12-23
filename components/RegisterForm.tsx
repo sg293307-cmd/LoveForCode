@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { ArrowLeft, ArrowRight, CalendarDays, Check, MapPin, Users } from "lucide-react";
 import { TRACKS } from "@/lib/data";
-import { Starburst } from "./BrandShapes";
 import { MagneticButton } from "./MagneticButton";
 
 type StoredRegistration = {
@@ -120,12 +119,9 @@ export function RegisterForm() {
             <span className="label">
               <span className="label-dot" /> Registration · Zero Hour
             </span>
-            <h1 className="h1 star-hover-parent" style={{ marginTop: 18 }}>
+            <h1 className="h1" style={{ marginTop: 18 }}>
               Claim your{" "}
-              <span className="kw accent-dark">spot in the dark.</span>{" "}
-              <span className="star-mark">
-                <Starburst size={34} />
-              </span>
+              <span className="kw accent-dark">spot in the dark.</span>
             </h1>
             <p className="body-copy" style={{ marginTop: 22 }}>
               Tell us who you are and what you want to build.

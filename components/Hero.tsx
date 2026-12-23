@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import gsap from "gsap";
 import { EVENT_START, THEMES, TRACKS } from "@/lib/data";
-import { Starburst } from "./BrandShapes";
 import { MagneticButton } from "./MagneticButton";
 
 const BARCODE_PATTERN = [
@@ -572,14 +571,9 @@ export function Hero() {
             >
               Register Now
             </MagneticButton>
-            <div className="hero-action-copy">
-              <p className="body-copy">
-                The flagship 36-hour hackathon. Think. Build. Innovate.
-              </p>
-              <a href="#tracks" className="lnk hero-action-link">
-                Explore tracks
-              </a>
-            </div>
+            <MagneticButton as="a" href="#tracks" variant="ghost">
+              Explore Tracks
+            </MagneticButton>
           </div>
         </div>
 
@@ -713,7 +707,7 @@ export function Hero() {
                 {TICKER_ITEMS.map((item) => (
                   <span className="hero-ticker-item" key={`${dup}-${item}`}>
                     <span>{item}</span>
-                    <Starburst size={18} className="hero-ticker-star" />
+                    <span className="hero-ticker-dot" aria-hidden="true" />
                   </span>
                 ))}
               </div>

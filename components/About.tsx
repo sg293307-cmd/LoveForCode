@@ -7,7 +7,6 @@ import themeAgents from "../public/images/theme-agents.jpg";
 import themeTime from "../public/images/theme-time.jpg";
 import themeShadow from "../public/images/theme-shadow.jpg";
 import themeHuman from "../public/images/theme-human.jpg";
-import { Starburst } from "./BrandShapes";
 import { Reveal } from "./Reveal";
 
 const PILLARS = [
@@ -57,14 +56,11 @@ export function About() {
       <div className="wrap">
         <Reveal className="about-head">
           <span className="label">
-            <span className="label-dot" /> 07 — The Story
+            <span className="label-dot" /> 06 — The Story
           </span>
-          <h2 className="h2 star-hover-parent" style={{ marginTop: 18 }}>
+          <h2 className="h2" style={{ marginTop: 18 }}>
             We come alive{" "}
-            <span className="kw accent-dark">after midnight.</span>{" "}
-            <span className="star-mark">
-              <Starburst size={32} />
-            </span>
+            <span className="kw accent-dark">after midnight.</span>
           </h2>
         </Reveal>
 

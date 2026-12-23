@@ -15,7 +15,6 @@ import themeFood from "../public/images/theme-food.jpg";
 import themeHealth from "../public/images/theme-health2.jpg";
 import themeLaw from "../public/images/theme-law.jpg";
 import themeOpen from "../public/images/theme-open.jpg";
-import { Starburst } from "./BrandShapes";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -380,7 +379,6 @@ export function Themes() {
               strokeWidth="1.2"
             />
           </svg>
-          <Starburst size={560} className="themes-sun" />
         </div>
 
         <div className="wrap themes-head">
@@ -388,12 +386,9 @@ export function Themes() {
             <span className="label">
               <span className="label-dot" /> 02 — The Themes
             </span>
-            <h2 id="themes-title" className="themes-title star-hover-parent">
+            <h2 id="themes-title" className="themes-title">
               Eight themes.{" "}
-              <span className="kw accent-dark">Start anywhere.</span>{" "}
-              <span className="star-mark">
-                <Starburst size={26} />
-              </span>
+              <span className="kw accent-dark">Start anywhere.</span>
             </h2>
           </div>
           <p className="themes-head-copy">
@@ -437,9 +432,6 @@ export function Themes() {
                   <div className="theme-card-veil" aria-hidden="true" />
                   <span className="theme-card-badge" aria-hidden="true">
                     {theme.index}
-                  </span>
-                  <span className="theme-card-mark" aria-hidden="true">
-                    <Starburst size={22} />
                   </span>
 
                   <button

@@ -11,7 +11,6 @@ import themeFinance from "../public/images/theme-finance.jpg";
 import themeAgents from "../public/images/theme-agents.jpg";
 import themeShadow from "../public/images/theme-shadow.jpg";
 import themeOpen from "../public/images/theme-open.jpg";
-import { Starburst } from "./BrandShapes";
 import { Reveal } from "./Reveal";
 
 const TRACK_VISUALS: Record<
@@ -82,12 +81,9 @@ export function Tracks() {
             <span className="label">
               <span className="label-dot" /> 01 — The Arenas
             </span>
-            <h2 className="h2 star-hover-parent" style={{ marginTop: 18 }}>
+            <h2 className="h2" style={{ marginTop: 18 }}>
               Six tracks.{" "}
-              <span className="kw accent-dark">One night.</span>{" "}
-              <span className="star-mark">
-                <Starburst size={32} />
-              </span>
+              <span className="kw accent-dark">One night.</span>
             </h2>
           </Reveal>
           <Reveal className="tracks-head-right" delay={120}>

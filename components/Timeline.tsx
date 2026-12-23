@@ -1,5 +1,4 @@
 import { TIMELINE } from "@/lib/data";
-import { Starburst } from "./BrandShapes";
 import { HelixTimelineMount } from "./HelixTimelineMount";
 import type { HelixTimelineEvent } from "./HelixTimeline";
 import { Reveal } from "./Reveal";
@@ -36,12 +35,9 @@ export function Timeline() {
             <span className="label">
               <span className="label-dot" /> 04 — The Countdown
             </span>
-            <h2 className="h2 star-hover-parent" style={{ marginTop: 18 }}>
+            <h2 className="h2" style={{ marginTop: 18 }}>
               The road to{" "}
-              <span className="kw accent-dark">zero hour.</span>{" "}
-              <span className="star-mark">
-                <Starburst size={30} />
-              </span>
+              <span className="kw accent-dark">zero hour.</span>
             </h2>
           </Reveal>
           <Reveal className="timeline-head-right" delay={100}>

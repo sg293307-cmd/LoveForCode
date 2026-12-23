@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ArrowRight, Equal, X } from "lucide-react";
-import { Starburst } from "./BrandShapes";
 import { MagneticButton } from "./MagneticButton";
 
 const LINKS = [
@@ -13,7 +12,6 @@ const LINKS = [
   { label: "Prizes", id: "prizes" },
   { label: "Timeline", id: "timeline" },
   { label: "ID Card", id: "id-card" },
-  { label: "Status", id: "status" },
   { label: "About", id: "about" },
   { label: "Sponsors", id: "sponsors" },
 ];
@@ -79,9 +77,7 @@ export function Nav() {
       <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
         <div className="nav-shell">
           <Link href="/" className="nav-brand" aria-label="Love For Code 2.0 home">
-            <span className="nav-brand-dot" aria-hidden="true">
-              <Starburst size={14} />
-            </span>
+            <span className="nav-brand-dot" aria-hidden="true" />
             <span className="nav-brand-word">
               Love For Code <span className="nav-brand-ver">2.0</span>
             </span>
@@ -125,9 +121,7 @@ export function Nav() {
       <div className={`mobile-menu ${open ? "is-open" : ""}`} aria-hidden={!open}>
         <div className="mobile-menu-head">
           <Link href="/" className="nav-brand" onClick={() => setOpen(false)}>
-            <span className="nav-brand-dot" aria-hidden="true">
-              <Starburst size={14} />
-            </span>
+            <span className="nav-brand-dot" aria-hidden="true" />
             <span className="nav-brand-word">
               Love For Code <span className="nav-brand-ver">2.0</span>
             </span>
