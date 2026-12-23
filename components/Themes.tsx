@@ -331,7 +331,6 @@ export function Themes() {
       ref={sectionRef}
       id="themes"
       className={`themes-section${isStatic ? " is-static" : ""}`}
-      data-surface="paper"
       data-sticky-top
       aria-labelledby="themes-title"
     >
@@ -371,7 +370,7 @@ export function Themes() {
             </span>
             <h2 id="themes-title" className="themes-title star-hover-parent">
               Eight themes.{" "}
-              <span className="kw accent-paper">Start anywhere.</span>{" "}
+              <span className="kw accent-dark">Start anywhere.</span>{" "}
               <span className="star-mark">
                 <Starburst size={26} />
               </span>
@@ -437,7 +436,6 @@ export function Themes() {
                       href="/register"
                       className="theme-card-cta"
                       tabIndex={isActive || isStatic ? undefined : -1}
-                      data-cursor="Join"
                     >
                       Claim this theme
                       <ArrowUpRight size={16} strokeWidth={2.2} />
@@ -502,7 +500,6 @@ export function Themes() {
           <Link
             href="/register"
             className="themes-cta"
-            data-cursor="Join"
             aria-label="Claim your theme"
           >
             <span className="themes-cta-full">Claim your theme</span>

@@ -51,9 +51,8 @@ function SponsorCell({
 export function Sponsors() {
   return (
     <section
-      className="band band-paper sponsors-band sheet-bottom"
+      className="band band-dark sponsors-band"
       id="sponsors"
-      data-surface="paper"
     >
       <div className="wrap">
         <div className="sponsors-head">
@@ -63,7 +62,7 @@ export function Sponsors() {
             </span>
             <h2 className="h2 star-hover-parent" style={{ marginTop: 18 }}>
               Powered by the{" "}
-              <span className="kw accent-paper">best in the room.</span>{" "}
+              <span className="kw accent-dark">best in the room.</span>{" "}
               <span className="star-mark">
                 <Starburst size={28} />
               </span>

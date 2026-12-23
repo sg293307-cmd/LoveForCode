@@ -59,9 +59,8 @@ export function Timeline() {
 
   return (
     <section
-      className="band band-dark sheet-top sheet-overlap timeline-helix-section"
+      className="band band-dark timeline-helix-section"
       id="timeline"
-      data-surface="dark"
     >
       <div className="wrap">
         <div className="timeline-head">

@@ -40,21 +40,6 @@ export function SmoothScroll() {
     gsap.ticker.add(onTick);
     gsap.ticker.lagSmoothing(0);
 
-    // Sync browser theme-color with visible band tone
-    const metaTheme = document.querySelector('meta[name="theme-color"]');
-    let lastColor = "";
-    const updateThemeColor = () => {
-      const el = document.elementFromPoint(window.innerWidth * 0.5, 40);
-      const band = el?.closest("[data-surface]") as HTMLElement | null;
-      const surface = band?.getAttribute("data-surface");
-      const nextColor = surface === "paper" ? "#F6EEE4" : "#0B0305";
-      if (nextColor !== lastColor && metaTheme) {
-        lastColor = nextColor;
-        metaTheme.setAttribute("content", nextColor);
-      }
-    };
-    lenis.on("scroll", updateThemeColor);
-
     // Smooth-scroll in-page anchor links through Lenis
     const onAnchorClick = (event: MouseEvent) => {
       const target = (event.target as HTMLElement | null)?.closest("a[href^='#'], a[href^='/#']") as
@@ -86,7 +71,6 @@ export function SmoothScroll() {
     return () => {
       document.removeEventListener("click", onAnchorClick);
       window.removeEventListener("load", onRefresh);
-      lenis.off("scroll", updateThemeColor);
       lenis.off("scroll", ScrollTrigger.update);
       gsap.ticker.remove(onTick);
       lenis.destroy();

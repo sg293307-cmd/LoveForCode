@@ -7,7 +7,6 @@ import {
 import "./globals.css";
 import { Nav } from "@/components/Nav";
 import { SmoothScroll } from "@/components/SmoothScroll";
-import { CustomCursor } from "@/components/CustomCursor";
 import { PageLoader } from "@/components/PageLoader";
 
 const bricolage = Bricolage_Grotesque({
@@ -71,7 +70,6 @@ export default function RootLayout({
       <body>
         <PageLoader />
         <SmoothScroll />
-        <CustomCursor />
         <Nav />
         {children}
         <div className="grain-overlay" aria-hidden="true" />

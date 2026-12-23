@@ -6,8 +6,8 @@
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: var(--paper);
-  color: var(--ink-dark);
+  background: var(--void);
+  color: var(--ink-light);
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -30,7 +30,7 @@
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--crimson-ink);
+  color: var(--crimson-bright);
   opacity: 0;
   transform: translateY(14px);
 }
@@ -47,7 +47,7 @@
   line-height: 0.88;
   letter-spacing: -0.045em;
   text-transform: uppercase;
-  color: var(--ink-dark);
+  color: var(--ink-light);
   overflow: hidden;
   padding-block: 0.08em;
 }
@@ -75,14 +75,14 @@
   font-weight: 500;
   font-size: clamp(1.8rem, 4.6vw, 4.2rem);
   line-height: 0.95;
-  color: var(--ink-dark);
+  color: var(--ink-light);
   overflow: hidden;
   padding: 0.06em 0.1em;
 }
 
 .lfc-loader-star {
   display: inline-flex;
-  color: var(--crimson);
+  color: var(--crimson-bright);
   transform: scale(0) rotate(-200deg);
   will-change: transform;
 }
@@ -358,10 +358,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background:
-    radial-gradient(ellipse 72% 52% at 50% 42%, rgba(193, 18, 44, 0.24) 0%, transparent 66%),
-    radial-gradient(ellipse 46% 36% at 88% 82%, rgba(217, 166, 74, 0.08) 0%, transparent 70%),
-    var(--void);
+  background: var(--void);
 }
 
 /* Full-bleed Scrim for Manifesto Phase */

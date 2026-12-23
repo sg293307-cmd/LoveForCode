@@ -89,7 +89,7 @@ export function Footer({ compact = false }: { compact?: boolean }) {
   }, []);
 
   return (
-    <footer className="footer-shell" data-surface="dark">
+    <footer className="footer-shell">
       <div className="wrap">
         {compact ? null : (
           <div className="final-cta">

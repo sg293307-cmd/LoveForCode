@@ -37,9 +37,8 @@ export function TeamStatus() {
 
   return (
     <section
-      className="band band-dark sheet-top sheet-overlap"
+      className="band band-dark"
       id="status"
-      data-surface="dark"
     >
       <div className="wrap">
         <div className="status-head">

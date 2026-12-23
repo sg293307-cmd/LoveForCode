@@ -635,7 +635,6 @@ export function HelixTimeline({
         <div
           ref={canvasHostRef}
           className="helix-canvas-host"
-          data-cursor={isMobile ? undefined : "Click"}
           aria-label="Interactive 3D cylindrical timeline ribbon"
         />
 

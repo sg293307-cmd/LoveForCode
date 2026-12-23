@@ -113,7 +113,7 @@ export function RegisterForm() {
   };
 
   return (
-    <div className="register-page" data-surface="dark">
+    <div className="register-page">
       <div className="wrap">
         <div className="register-grid">
           <div className="register-intro">
@@ -156,7 +156,7 @@ export function RegisterForm() {
             </div>
           </div>
 
-          <div className="register-panel band-paper" data-surface="paper">
+          <div className="register-panel">
             <div className="register-panel-head">
               <h2>{saved ? "You're in." : "Team Registration"}</h2>
               <span className="label">{saved ? "Confirmed" : "Zero Hour · 2.0"}</span>
@@ -188,7 +188,6 @@ export function RegisterForm() {
                 <button
                   type="button"
                   className="demo-id"
-                  style={{ color: "var(--ink-dark)", borderColor: "var(--line-light-strong)" }}
                   onClick={registerAnother}
                 >
                   Register another team

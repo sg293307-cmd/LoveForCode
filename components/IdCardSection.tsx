@@ -153,9 +153,8 @@ export function IdCardSection() {
 
   return (
     <section
-      className="band band-paper sheet-top sheet-overlap"
+      className="band band-dark"
       id="id-card"
-      data-surface="paper"
     >
       <div className="wrap">
         <div className="idcard-grid">
@@ -166,7 +165,7 @@ export function IdCardSection() {
               </span>
               <h2 className="h2 star-hover-parent" style={{ marginTop: 18 }}>
                 The ID card{" "}
-                <span className="kw accent-paper">of the night.</span>{" "}
+                <span className="kw accent-dark">of the night.</span>{" "}
                 <span className="star-mark">
                   <Starburst size={28} />
                 </span>
@@ -277,7 +276,6 @@ export function IdCardSection() {
               ref={wrapRef}
               onPointerMove={onTiltMove}
               onPointerLeave={onTiltLeave}
-              data-cursor="Tilt"
             >
               <div className="idcard-scaler">
                 <IdCardArt

@@ -45,9 +45,8 @@ const MARQUEE_IMAGES: Array<{
 export function About() {
   return (
     <section
-      className="band band-paper sheet-top sheet-overlap"
+      className="band band-dark"
       id="about"
-      data-surface="paper"
     >
       <div className="wrap">
         <Reveal className="about-head">
@@ -56,7 +55,7 @@ export function About() {
           </span>
           <h2 className="h2 star-hover-parent" style={{ marginTop: 18 }}>
             We come alive{" "}
-            <span className="kw accent-paper">after midnight.</span>{" "}
+            <span className="kw accent-dark">after midnight.</span>{" "}
             <span className="star-mark">
               <Starburst size={32} />
             </span>

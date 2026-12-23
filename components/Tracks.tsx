@@ -67,9 +67,8 @@ export function Tracks() {
 
   return (
     <section
-      className="band band-paper sheet-top sheet-overlap"
+      className="band band-dark"
       id="tracks"
-      data-surface="paper"
     >
       <div className="wrap">
         <div className="tracks-head">
@@ -79,7 +78,7 @@ export function Tracks() {
             </span>
             <h2 className="h2 star-hover-parent" style={{ marginTop: 18 }}>
               Six tracks.{" "}
-              <span className="kw accent-paper">One night.</span>{" "}
+              <span className="kw accent-dark">One night.</span>{" "}
               <span className="star-mark">
                 <Starburst size={32} />
               </span>
@@ -163,7 +162,6 @@ export function Tracks() {
                         href="/register"
                         className="track-panel-link"
                         tabIndex={isOpen ? undefined : -1}
-                        data-cursor="Register"
                       >
                         Explore track
                         <ArrowUpRight size={17} strokeWidth={2.2} />

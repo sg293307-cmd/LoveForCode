@@ -172,7 +172,6 @@ export function Hero() {
       ref={trackRef}
       className="hero-track"
       id="top"
-      data-surface="dark"
       aria-label="Love For Code 2.0 — Zero Hour"
     >
       <div ref={stickyRef} className="hero-sticky">
@@ -216,7 +215,6 @@ export function Hero() {
                 className="hero-star"
                 onClick={spinStar}
                 onMouseEnter={spinStar}
-                data-cursor="Spin"
               >
                 <Starburst size="100%" />
               </span>

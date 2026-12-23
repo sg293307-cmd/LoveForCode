@@ -28,9 +28,8 @@ const PODIUM = [
 export function Prizes() {
   return (
     <section
-      className="band band-paper sheet-top"
+      className="band band-dark"
       id="prizes"
-      data-surface="paper"
     >
       <div className="wrap">
         <div className="prizes-head">
@@ -39,7 +38,7 @@ export function Prizes() {
               <span className="label-dot" /> 03 — The Spoils
             </span>
             <h2 className="h2 star-hover-parent" style={{ marginTop: 18 }}>
-              The night <span className="kw accent-paper">pays off.</span>{" "}
+              The night <span className="kw accent-dark">pays off.</span>{" "}
               <span className="star-mark">
                 <Starburst size={30} />
               </span>

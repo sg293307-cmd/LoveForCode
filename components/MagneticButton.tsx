@@ -13,7 +13,6 @@ type CommonProps = {
   arrow?: boolean;
   className?: string;
   "data-primary-cta"?: string;
-  "data-cursor"?: string;
   magnetic?: boolean;
 };
 
@@ -88,7 +87,6 @@ export function MagneticButton(props: ButtonProps | LinkProps | AnchorProps) {
     onPointerMove,
     onPointerLeave,
     "data-primary-cta": props["data-primary-cta"],
-    "data-cursor": props["data-cursor"],
   };
 
   if (props.as === "link") {
