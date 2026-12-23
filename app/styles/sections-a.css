@@ -1082,50 +1082,71 @@
   color: var(--ink-light-3);
 }
 
-.prize-stage {
-  display: grid;
-  grid-template-columns: 1fr 1.14fr 1fr;
-  gap: clamp(16px, 2vw, 24px);
+.prize-podium {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1200 / 440;
+  min-height: 360px;
+  max-height: 500px;
   margin-top: clamp(32px, 4vw, 56px);
-  align-items: end;
+  overflow: visible;
 }
 
-.prize-card {
-  position: relative;
-  border-radius: var(--card-r);
-  border: 1px solid var(--line-dark);
-  background: var(--wine-900);
-  color: var(--ink-light);
-  padding: clamp(26px, 2.8vw, 40px);
+.prize-podium-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 24px 42px rgba(0, 0, 0, 0.48));
+}
+
+.prize-panel-shape {
+  cursor: pointer;
+  transition: stroke 0.35s var(--ease), fill 0.35s var(--ease);
+}
+
+.prize-slot {
+  position: absolute;
+  z-index: 2;
   display: flex;
   flex-direction: column;
-  min-height: 300px;
-  transition: transform 0.55s var(--ease), border-color 0.4s var(--ease), box-shadow 0.55s var(--ease);
-}
-.prize-card:hover {
-  transform: translateY(-6px);
-  border-color: var(--line-dark-strong);
-  box-shadow: 0 28px 60px -34px rgba(0, 0, 0, 0.8);
+  align-items: center;
+  text-align: center;
+  padding: clamp(18px, 2vw, 32px) clamp(12px, 1.4vw, 24px);
+  pointer-events: auto;
+  cursor: default;
+  transition: transform 0.45s var(--ease);
 }
 
-.prize-card.is-winner {
-  background:
-    radial-gradient(ellipse 120% 80% at 50% 0%, rgba(193, 18, 44, 0.32) 0%, transparent 62%),
-    var(--wine-900);
-  color: var(--ink-light);
-  border-color: rgba(242, 205, 124, 0.5);
-  min-height: 360px;
-  box-shadow: 0 38px 80px -32px rgba(0, 0, 0, 0.8);
+.prize-slot.is-active {
+  transform: translateY(-4px);
 }
-.prize-card.is-winner:hover {
-  border-color: var(--goldlight);
+
+.prize-slot--left {
+  left: 2%;
+  top: 21%;
+  width: 30%;
+}
+
+.prize-slot--center {
+  left: 33.5%;
+  top: 10%;
+  width: 33%;
+}
+
+.prize-slot--right {
+  left: 68%;
+  top: 21%;
+  width: 30%;
 }
 
 .prize-rank-row {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  justify-content: center;
+  gap: 8px;
 }
 
 .prize-rank {
@@ -1136,38 +1157,82 @@
   text-transform: uppercase;
   color: var(--crimson-bright);
 }
-.prize-card.is-winner .prize-rank {
+.prize-slot.is-winner .prize-rank,
+.prize-mobile-card.is-winner .prize-rank {
+  color: var(--goldlight);
+}
+
+.prize-star {
+  display: inline-flex;
   color: var(--goldlight);
 }
 
 .prize-amount {
-  margin: 18px 0 0;
+  margin: clamp(12px, 1.8vw, 24px) 0 0;
   font-family: var(--f-sans);
   font-weight: 800;
   font-stretch: 115%;
-  font-size: clamp(2.2rem, 3.8vw, 3.9rem);
+  font-size: clamp(2rem, 3.4vw, 3.8rem);
   line-height: 0.9;
   letter-spacing: -0.025em;
   font-variant-numeric: tabular-nums;
+  color: var(--ink-light);
 }
-.prize-card.is-winner .prize-amount {
+.prize-slot.is-winner .prize-amount,
+.prize-mobile-card.is-winner .prize-amount {
   color: var(--goldlight);
-  font-size: clamp(2.7rem, 4.5vw, 4.6rem);
+  font-size: clamp(2.5rem, 4.3vw, 4.65rem);
 }
 
 .prize-note {
-  margin: 14px 0 0;
+  margin: clamp(10px, 1.2vw, 16px) 0 0;
   font-family: var(--f-display);
   font-style: italic;
-  font-size: 1.25rem;
+  font-size: clamp(0.95rem, 1.2vw, 1.22rem);
+  line-height: 1.3;
   color: var(--ink-light-2);
+  max-width: 24ch;
 }
-.prize-card.is-winner .prize-note {
-  color: var(--ink-light-2);
+
+/* Mobile stacked sharp rectangular contact cards tapering narrower downward */
+.prize-mobile-stack {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  margin-top: clamp(28px, 4vw, 40px);
+}
+
+.prize-mobile-card {
+  width: 100%;
+  border-radius: 0;
+  border: 1px solid var(--line-dark);
+  border-top: 0;
+  background: var(--wine-900);
+  color: var(--ink-light);
+  padding: 26px 22px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.prize-mobile-card:first-child {
+  border-top: 2px solid var(--goldlight);
+  background: linear-gradient(180deg, var(--wine-800) 0%, var(--wine-900) 100%);
+  border-color: rgba(204, 178, 126, 0.38);
+}
+
+.prize-mobile-card:nth-child(2) {
+  width: 93%;
+}
+
+.prize-mobile-card:nth-child(3) {
+  width: 86%;
 }
 
 .prize-best {
-  margin-top: clamp(24px, 3vw, 36px);
+  margin-top: clamp(32px, 4vw, 52px);
   padding: clamp(24px, 2.8vw, 36px) 0;
   border-top: 1px solid var(--line-dark);
   border-bottom: 1px solid var(--line-dark);
@@ -1638,12 +1703,11 @@
   .prizes-total {
     text-align: left;
   }
-  .prize-stage {
-    grid-template-columns: 1fr;
+  .prize-podium {
+    display: none;
   }
-  .prize-card,
-  .prize-card.is-winner {
-    min-height: auto;
+  .prize-mobile-stack {
+    display: flex;
   }
   .clock-strip {
     grid-template-columns: repeat(2, 1fr);

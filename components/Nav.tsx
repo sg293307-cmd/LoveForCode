@@ -100,7 +100,8 @@ export function Nav() {
               href="/register"
               size="sm"
               variant="primary"
-              className={yieldCta ? "nav-cta-ghost" : ""}
+              arrow={false}
+              className={`nav-cta-btn ${yieldCta ? "nav-cta-ghost" : ""}`.trim()}
             >
               Register
             </MagneticButton>

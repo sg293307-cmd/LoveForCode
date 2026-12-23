@@ -221,43 +221,31 @@ export function Hero() {
       return;
     }
 
-    // Damped spring return to rest (with pendulum-coupled rotation)
-    const ax = -SPRING_K * p.x - SPRING_C * p.vx;
-    const ay = -SPRING_K * p.y - SPRING_C * p.vy;
+    // Continuous subtle organic idle sway when not dragged
+    const t = now * 0.001;
+    const ambientX = Math.sin(t * 1.15) * 10 + Math.sin(t * 0.53) * 4;
+    const ambientY = Math.sin(t * 1.65) * 5 + Math.cos(t * 0.78) * 2;
+    const ambientTheta =
+      Math.sin(t * 1.15 - 0.55) * 3.1 + Math.cos(t * 0.62) * 1.2;
+
+    // Damped spring return toward ambient hanging sway (with pendulum-coupled rotation)
+    const ax = -SPRING_K * (p.x - ambientX) - SPRING_C * p.vx;
+    const ay = -SPRING_K * (p.y - ambientY) - SPRING_C * p.vy;
     p.vx += ax * dt;
     p.vy += ay * dt;
     p.x += p.vx * dt;
     p.y += p.vy * dt;
 
     const restAngle = clamp(
-      -Math.atan2(p.x, p.anchorY + p.y) * (180 / Math.PI) * 1.1 - ax * 0.0085,
+      ambientTheta -
+        Math.atan2(p.x - ambientX, p.anchorY + p.y) * (180 / Math.PI) * 1.1 -
+        ax * 0.0085,
       -34,
       34
     );
     const alpha = ROT_K * (restAngle - p.theta) - ROT_C * p.omega;
     p.omega += alpha * dt;
     p.theta += p.omega * dt;
-
-    const settled =
-      Math.abs(p.x) < 0.15 &&
-      Math.abs(p.y) < 0.15 &&
-      Math.abs(p.vx) < 1.2 &&
-      Math.abs(p.vy) < 1.2 &&
-      Math.abs(p.theta) < 0.12 &&
-      Math.abs(p.omega) < 1.0;
-
-    if (settled) {
-      p.x = 0;
-      p.y = 0;
-      p.vx = 0;
-      p.vy = 0;
-      p.theta = 0;
-      p.omega = 0;
-      applyPhysicsToDom();
-      p.rafId = 0;
-      p.lastFrameTime = 0;
-      return;
-    }
 
     applyPhysicsToDom();
     p.rafId = window.requestAnimationFrame(tickPhysics);
@@ -271,16 +259,32 @@ export function Hero() {
     }
   };
 
-  // Match strap anchor length to breakpoint
+  // Match strap anchor length to breakpoint + start living ambient sway
   useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const updateAnchor = () => {
       physicsRef.current.anchorY = window.innerWidth <= 1024 ? 112 : 460;
       applyPhysicsToDom();
     };
     updateAnchor();
+
+    const onVisibility = () => {
+      if (document.hidden) {
+        stopLoop();
+      } else if (!reduced) {
+        ensureLoop();
+      }
+    };
+
+    if (!reduced) {
+      ensureLoop();
+    }
+
     window.addEventListener("resize", updateAnchor);
+    document.addEventListener("visibilitychange", onVisibility);
     return () => {
       window.removeEventListener("resize", updateAnchor);
+      document.removeEventListener("visibilitychange", onVisibility);
       stopLoop();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -466,6 +470,24 @@ export function Hero() {
     ensureLoop();
   };
 
+  // Gentle brush nudge when cursor first enters the hanging card
+  const handlePassPointerEnter = (e: PointerEvent<HTMLDivElement>) => {
+    const p = physicsRef.current;
+    if (
+      p.dragging ||
+      e.pointerType !== "mouse" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+    const rect = e.currentTarget.getBoundingClientRect();
+    const fromLeft = e.clientX < rect.left + rect.width / 2;
+    p.vx += fromLeft ? 95 : -95;
+    p.vy += 45;
+    p.omega += fromLeft ? -48 : 48;
+    ensureLoop();
+  };
+
   // Subtle interactive badge 3D tilt when hovering (paused while dragging)
   const handleStageMove = (e: PointerEvent<HTMLDivElement>) => {
     const card = badgeCardRef.current;
@@ -612,6 +634,7 @@ export function Hero() {
                 <div
                   ref={badgeCardRef}
                   className={`hero-pass ${isDragging ? "is-dragging" : ""}`}
+                  onPointerEnter={handlePassPointerEnter}
                   onPointerDown={handlePassPointerDown}
                   onPointerMove={handlePassPointerMove}
                   onPointerUp={handlePassPointerUp}
