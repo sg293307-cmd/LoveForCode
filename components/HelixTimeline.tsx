@@ -53,11 +53,73 @@ type PanelRecord = {
   mesh: THREE.Mesh<THREE.CylinderGeometry, THREE.MeshBasicMaterial>;
   material: THREE.MeshBasicMaterial;
   texture: THREE.CanvasTexture;
+  canvas: HTMLCanvasElement;
   eventIndex: number; // maps back to props.events index
   slotIndex: number;
   baseAngle: number;
   baseY: number;
 };
+
+function hashString(value: string) {
+  let h = 2166136261;
+  for (let i = 0; i < value.length; i++) {
+    h ^= value.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function seededRandom(seed: number) {
+  let a = seed;
+  return () => {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function roundedRectPath(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  r: number
+) {
+  const rr = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + rr, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rr);
+  ctx.arcTo(x + w, y + h, x, y + h, rr);
+  ctx.arcTo(x, y + h, x, y, rr);
+  ctx.arcTo(x, y, x + w, y, rr);
+  ctx.closePath();
+}
+
+function drawGrain(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  rand: () => number,
+  count: number,
+  light: number,
+  dark: number
+) {
+  for (let i = 0; i < count; i++) {
+    const px = x + rand() * w;
+    const py = y + rand() * h;
+    const len = 0.7 + rand() * 2.2;
+    const isLight = rand() > 0.52;
+    ctx.fillStyle = isLight
+      ? `rgba(255, 248, 238, ${light * (0.35 + rand() * 0.65)})`
+      : `rgba(42, 17, 22, ${dark * (0.35 + rand() * 0.65)})`;
+    ctx.fillRect(px, py, len, 0.7 + rand() * 0.8);
+  }
+}
 
 function canUseWebGL(): boolean {
   if (typeof window === "undefined") return false;
@@ -74,8 +136,8 @@ function canUseWebGL(): boolean {
 
 /**
  * Generates a high-DPI editorial CanvasTexture for a curved cylinder panel.
- * If an optional image URL is provided, it draws the cover-cropped photo
- * tinted softly into the Love For Code dark palette, with crisp registration marks.
+ * Follows the reference card: textured maroon frame, cream rounded paper card,
+ * and an oversized condensed title filled with a dark photographic collage.
  */
 function paintPanelCanvas(
   canvas: HTMLCanvasElement,
@@ -88,93 +150,172 @@ function paintPanelCanvas(
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
+  const seed = hashString(`${displayNumber}-${event.title}-${event.phase}`);
+  const rand = seededRandom(seed);
+
+  ctx.save();
   ctx.clearRect(0, 0, w, h);
 
-  // Dark editorial base gradient
-  const bg = ctx.createLinearGradient(0, 0, w, h);
-  bg.addColorStop(0, "#21070E");
-  bg.addColorStop(0.55, "#120307");
-  bg.addColorStop(1, "#0B0305");
-  ctx.fillStyle = bg;
+  // Outer rounded maroon card frame
+  const outerR = Math.round(h * 0.095);
+  roundedRectPath(ctx, 1.5, 1.5, w - 3, h - 3, outerR);
+  ctx.save();
+  ctx.clip();
+
+  const outerGrad = ctx.createLinearGradient(0, 0, w, h);
+  outerGrad.addColorStop(0, "#5a141d");
+  outerGrad.addColorStop(0.5, "#4a0f17");
+  outerGrad.addColorStop(1, "#32080e");
+  ctx.fillStyle = outerGrad;
   ctx.fillRect(0, 0, w, h);
 
-  // Cover-cropped background photo (if loaded)
-  if (img && img.naturalWidth > 0) {
-    const imgRatio = img.naturalWidth / img.naturalHeight;
-    const canvasRatio = w / h;
-    let sx = 0;
-    let sy = 0;
-    let sw = img.naturalWidth;
-    let sh = img.naturalHeight;
-    if (imgRatio > canvasRatio) {
-      sw = img.naturalHeight * canvasRatio;
-      sx = (img.naturalWidth - sw) / 2;
-    } else {
-      sh = img.naturalWidth / canvasRatio;
-      sy = (img.naturalHeight - sh) / 2;
-    }
-    ctx.save();
-    ctx.globalAlpha = 0.72;
-    ctx.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
-    ctx.restore();
+  const outerGlow = ctx.createRadialGradient(
+    w * 0.5,
+    h * 0.42,
+    10,
+    w * 0.5,
+    h * 0.5,
+    w * 0.62
+  );
+  outerGlow.addColorStop(0, "rgba(255, 176, 170, 0.1)");
+  outerGlow.addColorStop(0.55, "rgba(80, 12, 22, 0.04)");
+  outerGlow.addColorStop(1, "rgba(15, 2, 5, 0.4)");
+  ctx.fillStyle = outerGlow;
+  ctx.fillRect(0, 0, w, h);
 
-    // Soft crimson / dark vignette grade matching LFC dark palette
-    const tint = ctx.createLinearGradient(0, 0, w, h);
-    tint.addColorStop(0, "rgba(11, 3, 5, 0.78)");
-    tint.addColorStop(0.45, "rgba(193, 18, 44, 0.22)");
-    tint.addColorStop(1, "rgba(11, 3, 5, 0.88)");
-    ctx.fillStyle = tint;
-    ctx.fillRect(0, 0, w, h);
-  } else {
-    // Subtle diagonal light glow when no image is passed
-    const rad = ctx.createRadialGradient(w * 0.78, h * 0.2, 20, w * 0.78, h * 0.2, w * 0.55);
-    rad.addColorStop(0, "rgba(232, 35, 66, 0.32)");
-    rad.addColorStop(1, "rgba(11, 3, 5, 0)");
-    ctx.fillStyle = rad;
-    ctx.fillRect(0, 0, w, h);
-  }
+  // Maroon paper grain
+  drawGrain(ctx, 0, 0, w, h, rand, 1700, 0.09, 0.26);
 
-  // Subtle architectural grid lines inside the panel
-  ctx.strokeStyle = "rgba(246, 238, 228, 0.06)";
-  ctx.lineWidth = 1;
-  for (let x = 128; x < w; x += 128) {
-    ctx.beginPath();
-    ctx.moveTo(x, 0);
-    ctx.lineTo(x, h);
-    ctx.stroke();
-  }
+  // Inner cream paper card (matching reference margins)
+  const cardX = w * 0.044;
+  const cardY = h * 0.165;
+  const cardW = w - cardX * 2;
+  const cardH = h - cardY * 2;
+  const cardR = Math.max(16, h * 0.068);
 
-  // Crisp top & bottom hairline accents
-  ctx.strokeStyle = "rgba(242, 205, 124, 0.45)";
-  ctx.lineWidth = 2;
-  ctx.strokeRect(1, 1, w - 2, h - 2);
+  ctx.save();
+  ctx.shadowColor = "rgba(0, 0, 0, 0.38)";
+  ctx.shadowBlur = w * 0.02;
+  ctx.shadowOffsetY = w * 0.008;
+  roundedRectPath(ctx, cardX, cardY, cardW, cardH, cardR);
+  ctx.fillStyle = "#ede4d5";
+  ctx.fill();
+  ctx.restore();
 
-  // Small crimson accent bar top-left
-  ctx.fillStyle = HELIX_CONFIG.colors.crimsonBright;
-  ctx.fillRect(36, 36, 44, 4);
+  // Cream paper surface + fiber grain
+  ctx.save();
+  roundedRectPath(ctx, cardX, cardY, cardW, cardH, cardR);
+  ctx.clip();
+  const paperGrad = ctx.createLinearGradient(cardX, cardY, w - cardX, cardY + cardH);
+  paperGrad.addColorStop(0, "#f3eadc");
+  paperGrad.addColorStop(0.55, "#ede3d3");
+  paperGrad.addColorStop(1, "#e4d9c7");
+  ctx.fillStyle = paperGrad;
+  ctx.fillRect(cardX, cardY, cardW, cardH);
+  drawGrain(ctx, cardX, cardY, cardW, cardH, rand, 900, 0.32, 0.05);
+  ctx.restore();
 
+  ctx.restore(); // outer rounded clip
+
+  // Build the giant title as an offscreen mask, then fill it with dark collage texture
+  const title = event.title.toUpperCase();
   const uiFont =
     getComputedStyle(document.body).fontFamily || "Archivo, sans-serif";
+  const mask = document.createElement("canvas");
+  mask.width = w;
+  mask.height = h;
+  const mctx = mask.getContext("2d");
 
-  // Subtle index + date watermark inside canvas (primary crisp copy lives in 2D HTML overlay)
-  ctx.fillStyle = HELIX_CONFIG.colors.gold;
-  ctx.font = `600 21px ${uiFont}`;
-  ctx.textBaseline = "top";
-  ctx.fillText(`${displayNumber}  ·  ${event.date.toUpperCase()}`, 96, 28);
+  if (mctx) {
+    const fontSize = Math.round(h * 0.315);
+    mctx.font = `900 ${fontSize}px ${uiFont}`;
+    mctx.textAlign = "center";
+    mctx.textBaseline = "middle";
 
-  // Large muted editorial title along bottom edge
-  ctx.fillStyle = "rgba(246, 238, 228, 0.94)";
-  ctx.font = `800 62px ${uiFont}`;
-  ctx.textBaseline = "bottom";
-  ctx.fillText(event.title.toUpperCase(), 36, h - 34, w - 72);
+    const measured = Math.max(1, mctx.measureText(title).width);
+    const maxTextW = cardW * 0.905;
+    const scaleX = Math.min(1, maxTextW / measured);
+    const cx = w / 2;
+    const cy = cardY + cardH * 0.515;
 
-  // Top-right corner phase label
-  ctx.fillStyle = "rgba(246, 238, 228, 0.56)";
-  ctx.font = `600 18px ${uiFont}`;
-  ctx.textAlign = "right";
-  ctx.textBaseline = "top";
-  ctx.fillText(event.phase.toUpperCase(), w - 36, 30);
-  ctx.textAlign = "left";
+    mctx.save();
+    mctx.translate(cx, cy);
+    mctx.scale(scaleX, 1);
+    mctx.fillStyle = "#ffffff";
+    mctx.fillText(title, 0, 0);
+    mctx.restore();
+
+    // Fill title glyphs with dark grayscale collage (photo if ready, otherwise textured charcoal)
+    mctx.save();
+    mctx.globalCompositeOperation = "source-in";
+    if (img && img.naturalWidth > 0) {
+      const imgRatio = img.naturalWidth / img.naturalHeight;
+      const canvasRatio = w / h;
+      let sx = 0;
+      let sy = 0;
+      let sw = img.naturalWidth;
+      let sh = img.naturalHeight;
+      if (imgRatio > canvasRatio) {
+        sw = img.naturalHeight * canvasRatio;
+        sx = (img.naturalWidth - sw) / 2;
+      } else {
+        sh = img.naturalWidth / canvasRatio;
+        sy = (img.naturalHeight - sh) / 2;
+      }
+      mctx.filter = "grayscale(1) contrast(1.3) brightness(0.52)";
+      mctx.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
+      mctx.filter = "none";
+    } else {
+      const charGrad = mctx.createLinearGradient(cardX, cardY, w - cardX, cardY + cardH);
+      charGrad.addColorStop(0, "#171314");
+      charGrad.addColorStop(0.32, "#343031");
+      charGrad.addColorStop(0.54, "#1b1718");
+      charGrad.addColorStop(0.76, "#2e2a2b");
+      charGrad.addColorStop(1, "#141112");
+      mctx.fillStyle = charGrad;
+      mctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 26; i++) {
+        mctx.fillStyle = `rgba(230, 224, 218, ${0.05 + rand() * 0.12})`;
+        mctx.save();
+        mctx.translate(rand() * w, cardY + rand() * cardH);
+        mctx.rotate((rand() - 0.5) * 0.8);
+        mctx.fillRect(0, 0, 16 + rand() * 120, 1 + rand() * 5);
+        mctx.restore();
+      }
+    }
+    mctx.restore();
+
+    // Unifying depth wash + code marks clipped inside the letters
+    mctx.save();
+    mctx.globalCompositeOperation = "source-atop";
+    const wash = mctx.createLinearGradient(0, cardY, 0, cardY + cardH);
+    wash.addColorStop(0, "rgba(255, 250, 242, 0.06)");
+    wash.addColorStop(0.5, "rgba(22, 16, 17, 0.1)");
+    wash.addColorStop(1, "rgba(8, 5, 6, 0.28)");
+    mctx.fillStyle = wash;
+    mctx.fillRect(0, 0, w, h);
+
+    const marks = ["</>", "{ }", "01", ";", "=>", "[ ]", "//", "&&", "</>", "{ }"];
+    mctx.font = `700 ${Math.round(fontSize * 0.44)}px ${uiFont}`;
+    mctx.textAlign = "center";
+    mctx.textBaseline = "middle";
+    for (let i = 0; i < 10; i++) {
+      const mx = w * 0.12 + rand() * w * 0.76;
+      const my = cardY + cardH * (0.36 + rand() * 0.28);
+      const mark = marks[Math.floor(rand() * marks.length)];
+      mctx.save();
+      mctx.translate(mx, my);
+      mctx.rotate((rand() - 0.5) * 0.32);
+      mctx.fillStyle = `rgba(236, 230, 222, ${0.18 + rand() * 0.22})`;
+      mctx.fillText(mark, 0, 0);
+      mctx.restore();
+    }
+    mctx.restore();
+
+    ctx.drawImage(mask, 0, 0);
+  }
+
+  ctx.restore();
 }
 
 function createFallbackVerticalList(events: HelixTimelineEvent[]) {
@@ -320,6 +461,7 @@ export function HelixTimeline({
     const imageCache = new Map<string, HTMLImageElement>();
     const panels: PanelRecord[] = [];
     const pickables: THREE.Mesh[] = [];
+    let disposed = false;
 
     slots.forEach((slot) => {
       const canvas = document.createElement("canvas");
@@ -344,6 +486,7 @@ export function HelixTimeline({
           const img = new Image();
           img.crossOrigin = "anonymous";
           img.onload = () => {
+            if (disposed) return;
             imageCache.set(src, img);
             paintPanelCanvas(canvas, slot.event, numLabel, img);
             texture.needsUpdate = true;
@@ -373,12 +516,29 @@ export function HelixTimeline({
         mesh,
         material,
         texture,
+        canvas,
         eventIndex: slot.eventIndex,
         slotIndex: slot.slotIndex,
         baseAngle,
         baseY,
       });
     });
+
+    // Repaint once webfont metrics are available so canvas title fitting is exact
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        if (disposed) return;
+        panels.forEach((panel) => {
+          const slot = slots[panel.slotIndex];
+          if (!slot) return;
+          const src = slot.event.image;
+          const img = src ? imageCache.get(src) ?? null : null;
+          const numLabel = String(panel.eventIndex + 1).padStart(2, "0");
+          paintPanelCanvas(panel.canvas, slot.event, numLabel, img);
+          panel.texture.needsUpdate = true;
+        });
+      });
+    }
 
     // Interaction State
     let currentProgress = targetProgressRef.current;
@@ -573,6 +733,7 @@ export function HelixTimeline({
     host.addEventListener("pointerleave", onPointerLeave);
 
     return () => {
+      disposed = true;
       cancelAnimationFrame(rafId);
       st?.kill();
       io.disconnect();
