@@ -357,277 +357,909 @@
 }
 
 /* ═══════════════════════════════════════════════════════
-   HERO — Monumental Split Lockup + Sticky Portal Expand
+   HERO — Split Editorial Lockup + Lanyard Pass + Ticker
    ═══════════════════════════════════════════════════════ */
 
-.hero-track {
+.hero-section {
   position: relative;
-  height: 175svh;
-  background: var(--void);
-  z-index: 2;
-}
-
-.hero-sticky {
-  position: sticky;
-  top: 0;
-  height: 100svh;
+  min-height: 100svh;
   width: 100%;
-  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   background: var(--void);
-}
-
-/* Full-bleed Scrim for Manifesto Phase */
-.hero-scrim {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  background: linear-gradient(180deg, rgba(11, 3, 5, 0.72) 0%, rgba(11, 3, 5, 0.62) 50%, rgba(11, 3, 5, 0.85) 100%);
-  opacity: 0;
-  pointer-events: none;
-}
-
-/* Manifesto Overlay revealed word-by-word on scroll */
-.hero-manifesto {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 0 var(--m);
-  text-align: center;
-  pointer-events: none;
-}
-
-.hero-manifesto-text {
-  max-width: 22ch;
-  margin: 0;
-  font-family: var(--f-sans);
-  font-weight: 500;
-  font-size: clamp(1.9rem, 4.4vw, 4.3rem);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
   color: var(--ink-light);
+  overflow: clip;
+  isolation: isolate;
+  z-index: 2;
 }
 
-.hero-m-word {
-  display: inline-block;
-  margin-right: 0.24em;
-  opacity: 0;
-  transform: translateY(45%);
-  will-change: transform, opacity;
+.hero-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      52% 60% at 72% 48%,
+      rgba(193, 18, 44, 0.2) 0%,
+      rgba(52, 11, 22, 0.18) 42%,
+      rgba(11, 3, 5, 0) 74%
+    ),
+    radial-gradient(
+      42% 48% at 14% 18%,
+      rgba(52, 11, 22, 0.34) 0%,
+      rgba(11, 3, 5, 0) 70%
+    );
 }
 
-/* Foreground Hero Content */
-.hero-fg {
+.hero-main {
   position: relative;
   z-index: 2;
   flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  align-items: center;
+  gap: clamp(28px, 4vw, 64px);
+  padding-top: calc(var(--nav-h) + clamp(16px, 2.6vh, 36px));
+  padding-bottom: clamp(28px, 4vh, 48px);
+}
+
+/* ── Left Column ──────────────────────────────────────── */
+.hero-col-left {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding: calc(var(--nav-h) + 18px) var(--m) 28px;
-  pointer-events: none;
+  align-items: flex-start;
+  position: relative;
+  z-index: 3;
 }
 
-.hero-lead-row {
-  text-align: center;
-  max-width: 68ch;
-  margin-inline: auto;
-  will-change: transform, opacity;
-}
-
-.hero-lead-kicker {
+.hero-eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  margin-bottom: clamp(14px, 2vh, 22px);
+}
+
+.hero-eyebrow .label {
+  color: var(--ink-light-2);
+}
+
+.hero-eyebrow-ring {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--crimson-bright);
+  background: rgba(232, 35, 66, 0.24);
+  flex: none;
+}
+
+.hero-title {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(3rem, 2rem + 4.4vw, 6.2rem);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  text-wrap: initial;
+}
+
+.hero-title-line {
+  display: block;
+  white-space: nowrap;
+  color: var(--ink-light);
+}
+
+.hero-title-accent {
+  color: var(--crimson-bright);
+}
+
+/* Date Row: Flip-Clock Digit Tiles + Stacked Month/Year/Location */
+.hero-date-row {
+  margin-top: clamp(22px, 3vh, 34px);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(14px, 1.8vw, 24px);
+}
+
+.hero-date-tiles {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(8px, 1vw, 14px);
+}
+
+.hero-date-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.hero-date-dash {
+  font-family: var(--f-sans);
+  font-weight: 800;
+  font-size: clamp(1.3rem, 2vw, 2rem);
+  line-height: 1;
+  color: var(--crimson-bright);
+  user-select: none;
+}
+
+/* Shared Split-Flap Digit Tile */
+.hero-flip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    180deg,
+    var(--wine-800) 0%,
+    var(--wine-950) 50%,
+    var(--void) 100%
+  );
+  border: 1px solid var(--line-dark);
+  box-shadow:
+    inset 0 1px 0 rgba(251, 245, 238, 0.08),
+    0 14px 28px -18px rgba(0, 0, 0, 0.9);
+  overflow: hidden;
+  user-select: none;
+}
+
+.hero-flip::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(11, 3, 5, 0.78);
+  box-shadow: 0 1px 0 rgba(251, 245, 238, 0.07);
+  pointer-events: none;
+}
+
+.hero-flip--md {
+  width: clamp(46px, 4.2vw, 68px);
+  height: clamp(60px, 5.4vw, 84px);
+  border-radius: 10px;
+}
+
+.hero-flip--sm {
+  width: clamp(32px, 2.7vw, 40px);
+  height: clamp(40px, 3.4vw, 50px);
+  border-radius: 6px;
+}
+
+.hero-flip-digit {
+  position: relative;
+  z-index: 1;
+  font-family: var(--f-sans);
+  font-weight: 800;
+  font-stretch: 120%;
+  line-height: 1;
+  color: var(--ink-light);
+}
+
+.hero-flip--md .hero-flip-digit {
+  font-size: clamp(1.9rem, 2.7vw, 3rem);
+}
+
+.hero-flip--sm .hero-flip-digit {
+  font-size: clamp(1.2rem, 1.5vw, 1.55rem);
+  color: var(--goldlight);
+}
+
+.hero-date-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.02;
+}
+
+.hero-date-month,
+.hero-date-year {
+  font-family: var(--f-sans);
+  font-weight: 800;
+  font-stretch: 118%;
+  font-size: clamp(1.15rem, 1.5vw, 1.65rem);
+  letter-spacing: -0.015em;
+  color: var(--ink-light);
+  text-transform: uppercase;
+}
+
+.hero-date-loc {
+  margin-top: 4px;
   font-family: var(--f-label);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--goldlight);
 }
 
-.hero-lead-sub {
-  margin: 8px 0 0;
-  font-size: clamp(0.95rem, 1.15vw, 1.15rem);
+/* Action Row: Primary Button + Summary Copy + Secondary Link */
+.hero-action-row {
+  margin-top: clamp(24px, 3.6vh, 42px);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(16px, 2vw, 28px);
+}
+
+.hero-action-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 34ch;
+}
+
+.hero-action-copy .body-copy {
+  font-size: clamp(0.88rem, 0.96vw, 0.98rem);
+  line-height: 1.45;
   color: var(--ink-light-2);
 }
 
-/* Monumental Split Lockup */
-.hero-lockup {
+.hero-action-link {
+  padding-bottom: 3px;
+  color: var(--goldlight);
+  border-color: var(--goldlight);
+  text-transform: none;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.hero-action-link:hover {
+  color: var(--ink-light);
+  border-color: var(--ink-light);
+}
+
+/* ── Right Column: Rings + Hanging Lanyard + Pass Badge ── */
+.hero-col-right {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(380px, 58vh, 560px);
+  perspective: 1100px;
+}
+
+.hero-rings {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid var(--line-dark);
+}
+
+.hero-ring--outer {
+  width: clamp(360px, 38vw, 540px);
+  aspect-ratio: 1;
+}
+
+.hero-ring--inner {
+  width: clamp(270px, 29vw, 410px);
+  aspect-ratio: 1;
+  border-color: rgba(232, 35, 66, 0.24);
+}
+
+.hero-ring-glow {
+  position: absolute;
+  width: clamp(220px, 23vw, 330px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(232, 35, 66, 0.72) 0%,
+    rgba(193, 18, 44, 0.38) 54%,
+    rgba(193, 18, 44, 0) 76%
+  );
+  opacity: 0.78;
+}
+
+.hero-accent-dot {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--crimson-bright);
+  transform: translate(-185px, 128px);
+}
+
+.hero-badge-rig {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% -260px;
+  will-change: transform, opacity;
+}
+
+.hero-badge-mover {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 0.04em;
-  container-type: inline-size;
-  will-change: transform, opacity;
-}
-
-.hero-row-top {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(18px, 24vw, 390px);
-}
-
-.hero-word {
-  margin: 0;
-  font-family: var(--f-sans);
-  font-weight: 800;
-  font-stretch: 125%;
-  font-size: clamp(2.9rem, 9.6cqw, 9rem);
-  line-height: 0.84;
-  letter-spacing: -0.03em;
-  text-transform: uppercase;
-  color: var(--ink-light);
-  user-select: none;
-  white-space: nowrap;
   will-change: transform;
 }
 
-.hero-row-bottom {
+.hero-pass-pivot {
+  position: relative;
+  z-index: 2;
+  transform-origin: 50% 14px;
+  will-change: transform;
+}
+
+/* Lanyard Strap extending up to top edge of hero */
+.hero-lanyard {
+  position: relative;
+  width: 80px;
+  height: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.hero-strap {
+  position: absolute;
+  bottom: 14px;
+  width: 24px;
+  height: 460px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: var(--void);
+  border-left: 1px solid var(--line-dark);
+  border-right: 1px solid var(--line-dark);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.65);
+  transform-origin: bottom center;
+  will-change: transform, height;
+}
+
+.hero-strap span {
+  display: block;
+  writing-mode: vertical-rl;
+  font-family: var(--f-label);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink-light-2);
+  padding-bottom: 18px;
+}
+
+.hero-strap--back {
+  left: 28px;
+  transform: rotate(7deg);
+  background: var(--wine-950);
+  opacity: 0.92;
+}
+
+.hero-strap--front {
+  left: 28px;
+  transform: rotate(-4deg);
+}
+
+.hero-clip {
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  transform: translateX(-50%) rotate(-4deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 6;
+  transition: filter 0.25s var(--ease);
+}
+
+.hero-clip.is-pulling {
+  filter: drop-shadow(0 0 8px rgba(242, 205, 124, 0.45));
+}
+
+.hero-clip-loop {
+  width: 24px;
+  height: 11px;
+  border-radius: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--ink-light-3),
+    var(--ink-light),
+    var(--ink-light-3)
+  );
+  border: 1px solid var(--void);
+}
+
+.hero-clip-body {
+  width: 14px;
+  height: 12px;
+  margin-top: -1px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    rgba(251, 245, 238, 0.45),
+    var(--ink-light),
+    rgba(251, 245, 238, 0.45)
+  );
+  border: 1px solid var(--void);
+}
+
+.hero-clip-prong {
+  width: 6px;
+  height: 14px;
+  margin-top: -2px;
+  border-radius: 99px;
+  background: var(--ink-light-2);
+  border: 1px solid var(--void);
+}
+
+/* Layered dark ghost pass anchored behind main badge for parallax depth */
+.hero-badge-ghost {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(140px, 15vw, 196px);
+  height: clamp(210px, 23vw, 286px);
+  border-radius: 18px;
+  background: var(--wine-900);
+  border: 1px solid rgba(232, 35, 66, 0.28);
+  transform: translate(18%, -44%) rotate(15deg);
+  z-index: 1;
+  pointer-events: none;
+  box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.85);
+}
+
+.hero-badge-ghost-bar {
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  bottom: 18%;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid rgba(232, 35, 66, 0.22);
+  background: var(--wine-950);
+}
+
+/* Main Tilted Cream Pass Card */
+.hero-pass {
+  --rx: 0deg;
+  --ry: 0deg;
+  position: relative;
+  z-index: 2;
+  width: clamp(290px, 28vw, 392px);
+  border-radius: 18px;
+  background: var(--paper);
+  color: var(--ink-dark);
+  border: 1px solid var(--line-light-strong);
+  box-shadow:
+    0 34px 72px -22px rgba(0, 0, 0, 0.86),
+    0 14px 28px -12px rgba(193, 18, 44, 0.24);
+  transform: rotate(-4.5deg) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease);
+  overflow: visible;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
+
+.hero-pass:hover {
+  box-shadow:
+    0 42px 84px -20px rgba(0, 0, 0, 0.9),
+    0 18px 34px -10px rgba(193, 18, 44, 0.34);
+}
+
+.hero-pass.is-dragging {
+  cursor: grabbing;
+  transition: box-shadow 0.2s var(--ease);
+  box-shadow:
+    0 54px 96px -18px rgba(0, 0, 0, 0.92),
+    0 24px 44px -12px rgba(193, 18, 44, 0.42);
+}
+
+.hero-pass-slot {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 58px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--void);
+  border: 1px solid var(--line-light-strong);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.55);
+}
+
+.hero-pass-body {
+  padding: clamp(32px, 3vw, 42px) clamp(20px, 2.2vw, 30px) clamp(18px, 2vw, 26px);
+}
+
+.hero-pass-kicker {
+  font-family: var(--f-label);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--crimson);
+}
+
+.hero-pass-sub {
+  margin-top: 8px;
+  font-family: var(--f-label);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-dark-3);
+}
+
+.hero-pass-role {
+  margin-top: 2px;
+  font-family: var(--f-sans);
+  font-weight: 900;
+  font-stretch: 125%;
+  font-size: clamp(2.1rem, 3.2vw, 3.25rem);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--ink-dark);
+}
+
+.hero-pass-countdown {
+  margin-top: clamp(16px, 2vw, 24px);
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.16em;
-  margin-top: 0.08em;
+  gap: 12px;
 }
 
-.hero-script-word {
-  font-family: var(--f-display);
-  font-style: italic;
-  font-weight: 700;
-  font-stretch: 112%;
-  font-size: clamp(2.6rem, 8.6cqw, 8.2rem);
-  line-height: 0.86;
-  letter-spacing: -0.022em;
-  color: var(--goldlight);
-  user-select: none;
-}
-
-.hero-star {
-  color: var(--crimson-bright);
-  width: clamp(2.1rem, 4.6cqw, 4.4rem);
-  height: clamp(2.1rem, 4.6cqw, 4.4rem);
-  flex: none;
+.hero-pass-days {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  pointer-events: all;
-  cursor: pointer;
+  gap: 4px;
 }
 
-.hero-actions {
-  margin-top: clamp(20px, 3vh, 36px);
+.hero-pass-clock-meta {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  pointer-events: all;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.08;
 }
 
-/* Bottom Inline Live Strip (matching reference 5-item clock row) */
-.hero-bottom-strip {
-  width: 100%;
-  max-width: var(--wrap);
-  margin-inline: auto;
-  padding-top: 16px;
-  border-top: 1px solid var(--line-dark);
+.hero-pass-clock-label {
+  font-family: var(--f-label);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-dark-3);
+}
+
+.hero-pass-clock {
+  font-family: var(--f-sans);
+  font-size: clamp(0.95rem, 1.15vw, 1.12rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--ink-dark);
+}
+
+/* Dark footer bar inside ID pass */
+.hero-pass-foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px 24px;
-  pointer-events: all;
-  will-change: transform, opacity;
+  gap: 12px;
+  padding: 14px clamp(20px, 2.2vw, 30px);
+  border-radius: 0 0 17px 17px;
+  background: var(--void);
+  color: var(--ink-light);
 }
 
-.hero-meta-item {
+.hero-pass-barcode {
   display: inline-flex;
-  align-items: baseline;
-  gap: 8px;
+  align-items: stretch;
+  gap: 2px;
+  height: 32px;
+  flex: none;
+}
+
+.hero-pass-barcode span {
+  display: block;
+  height: 100%;
+  background: var(--ink-light);
+}
+
+.hero-pass-foot-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
   font-family: var(--f-label);
-  font-size: 11.5px;
+  font-size: 8.5px;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--ink-light);
+  color: var(--ink-light-2);
+  text-align: right;
   white-space: nowrap;
 }
 
-.hero-meta-item em {
-  font-style: normal;
-  font-variant-numeric: tabular-nums;
-  color: var(--crimson-bright);
+/* Floating Stickers */
+.hero-sticker-prize {
+  position: absolute;
+  top: -32px;
+  right: -30px;
+  width: clamp(84px, 7.6vw, 106px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  background: var(--goldlight);
+  color: var(--ink-dark);
+  border: 2px solid var(--void);
+  box-shadow:
+    inset 0 0 0 3px var(--goldlight),
+    inset 0 0 0 4px rgba(22, 5, 9, 0.25),
+    0 14px 28px -10px rgba(0, 0, 0, 0.72);
+  transform: rotate(8deg);
+  text-align: center;
+  pointer-events: none;
 }
 
-.hero-meta-item.is-gold em {
+.hero-sticker-prize span {
+  font-family: var(--f-label);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.05;
+}
+
+.hero-sticker-prize strong {
+  font-family: var(--f-sans);
+  font-size: clamp(0.88rem, 1vw, 1.05rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.hero-seal {
+  position: absolute;
+  bottom: -26px;
+  left: -30px;
+  width: clamp(78px, 7vw, 96px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  transform: rotate(-10deg);
+  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.68));
+  pointer-events: none;
+}
+
+.hero-seal-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.hero-seal-shape {
+  fill: var(--void);
+  stroke: var(--goldlight);
+  stroke-width: 2.5;
+}
+
+.hero-seal-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
   color: var(--goldlight);
 }
 
-.hero-sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  border: 0;
+.hero-seal-text strong {
+  font-family: var(--f-sans);
+  font-size: clamp(1.1rem, 1.35vw, 1.35rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
-/* Mobile Hero Collapse (~390px) */
-@media (max-width: 900px) {
-  .hero-track {
-    height: auto;
+.hero-seal-text span {
+  margin-top: 2px;
+  font-family: var(--f-label);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ── Bottom Perforation + Accent Marquee Band ─────────── */
+.hero-ticker-wrap {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  flex: none;
+}
+
+.hero-perforation {
+  height: 12px;
+  width: 100%;
+  margin-bottom: 8px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--paper) 0 12px,
+    transparent 12px 26px
+  );
+  background-position: center bottom;
+  opacity: 0.92;
+}
+
+.hero-ticker {
+  width: 100%;
+  overflow: hidden;
+  background: var(--crimson);
+  color: var(--ink-light);
+  padding-block: clamp(12px, 1.4vw, 16px);
+  border-top: 1px solid rgba(251, 245, 238, 0.14);
+  border-bottom: 1px solid rgba(11, 3, 5, 0.4);
+}
+
+.hero-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: heroTickerScroll 30s linear infinite;
+  will-change: transform;
+}
+
+.hero-ticker:hover .hero-ticker-track {
+  animation-play-state: paused;
+}
+
+.hero-ticker-group {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+.hero-ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(18px, 2.2vw, 30px);
+  padding-right: clamp(18px, 2.2vw, 30px);
+  font-family: var(--f-sans);
+  font-weight: 800;
+  font-stretch: 120%;
+  font-size: clamp(1rem, 1.45vw, 1.38rem);
+  line-height: 1;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.hero-ticker-star {
+  color: var(--goldlight);
+  flex: none;
+}
+
+@keyframes heroTickerScroll {
+  from {
+    transform: translateX(0);
   }
-  .hero-sticky {
-    position: relative;
-    height: auto;
-    padding-bottom: 18px;
+  to {
+    transform: translateX(-50%);
   }
-  .hero-scrim,
-  .hero-manifesto {
-    display: none;
+}
+
+/* ── Responsive Collapse ──────────────────────────────── */
+@media (max-width: 1024px) {
+  .hero-main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 64px;
+    padding-top: calc(var(--nav-h) + 28px);
+    padding-bottom: 56px;
   }
-  .hero-fg {
-    order: 1;
-    flex: none;
-    padding: calc(var(--nav-h) + 20px) var(--m) 10px;
-    gap: 18px;
+
+  .hero-col-left {
+    align-items: center;
+    text-align: center;
   }
-  .hero-row-top {
-    gap: clamp(10px, 3vw, 18px);
+
+  .hero-title {
+    font-size: clamp(2.8rem, 12vw, 4.8rem);
   }
-  .hero-word {
-    font-size: clamp(2.8rem, 15vw, 4.8rem);
-  }
-  .hero-script-word {
-    font-size: clamp(2.6rem, 13.5vw, 4.4rem);
-  }
-  .hero-bottom-strip {
-    order: 3;
+
+  .hero-date-row {
     justify-content: center;
-    padding-inline: var(--m);
-    margin-top: 24px;
-    gap: 10px 18px;
   }
-  .hero-actions {
+
+  .hero-action-row {
+    justify-content: center;
+  }
+
+  .hero-action-copy {
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero-col-right {
+    min-height: 360px;
+    padding-top: 56px;
+  }
+
+  .hero-badge-ghost {
+    transform: translate(16%, -36%) rotate(15deg);
+  }
+
+  .hero-strap {
+    height: 112px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 45%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 45%);
+  }
+
+  .hero-accent-dot {
+    transform: translate(-155px, 118px);
+  }
+}
+
+@media (max-width: 560px) {
+  .hero-title {
+    font-size: clamp(2.5rem, 13.5vw, 3.6rem);
+  }
+
+  .hero-date-meta {
+    align-items: center;
+  }
+
+  .hero-action-row {
+    flex-direction: column;
     width: 100%;
   }
-  .hero-actions .btn {
-    flex: 1;
-    min-width: 148px;
-    padding-inline: 16px;
+
+  .hero-action-row .btn {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .hero-pass {
+    width: min(86vw, 320px);
+    transform: rotate(-3deg);
+  }
+
+  .hero-sticker-prize {
+    top: -26px;
+    right: -12px;
+    width: 78px;
+  }
+
+  .hero-seal {
+    bottom: -22px;
+    left: -12px;
+    width: 72px;
+  }
+
+  .hero-badge-ghost {
+    width: 118px;
+    height: 190px;
+    transform: translate(22%, -36%) rotate(14deg);
+  }
+
+  .hero-perforation {
+    height: 9px;
+    background-image: repeating-linear-gradient(
+      90deg,
+      var(--paper) 0 9px,
+      transparent 9px 20px
+    );
   }
 }
