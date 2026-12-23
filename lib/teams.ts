@@ -21,7 +21,7 @@ export const DEMO_TEAMS: Team[] = [
   {
     id: "LFC-0427",
     name: "Night Owls",
-    track: "AI & Machine Learning",
+    track: "AI/ML",
     stageIndex: 3,
     score: 94.5,
     rank: 12,
@@ -71,7 +71,7 @@ export const DEMO_TEAMS: Team[] = [
   {
     id: "LFC-0007",
     name: "Midnight Protocol",
-    track: "Web & App Development",
+    track: "Web Development",
     stageIndex: 1,
     score: null,
     rank: null,

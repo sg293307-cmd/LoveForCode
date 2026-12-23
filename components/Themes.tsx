@@ -378,8 +378,7 @@ export function Themes() {
             </h2>
           </div>
           <p className="themes-head-copy">
-            Eight problem spaces, from community to open hardware. Scroll to
-            spin the wheel — it loops forever, so jump in wherever it lands.
+            Eight problem spaces. Scroll to spin the wheel — it loops forever.
           </p>
         </div>
 

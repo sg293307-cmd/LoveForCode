@@ -18,19 +18,33 @@ const TRACK_VISUALS: Record<
     position: string;
   }
 > = {
-  ai: {
-    image: "/images/theme-agents.jpg",
-    color: "#FF9EB4",
-    keywords: ["Agents", "Vision", "RAG"],
-    spine: "AI / ML",
-    position: "center 38%",
-  },
   web: {
     image: "/images/theme-time.jpg",
     color: "#F2CD7C",
-    keywords: ["Realtime", "Local-First", "UX"],
-    spine: "Web & App",
+    keywords: ["Frontend", "Full-stack", "Realtime"],
+    spine: "Web",
     position: "center 50%",
+  },
+  app: {
+    image: "/images/theme-human.jpg",
+    color: "#8ED19A",
+    keywords: ["iOS", "Android", "Cross-platform"],
+    spine: "App",
+    position: "center 32%",
+  },
+  blockchain: {
+    image: "/images/theme-finance.jpg",
+    color: "#C9A4C4",
+    keywords: ["Web3", "DeFi", "Smart Contracts"],
+    spine: "Blockchain",
+    position: "center 55%",
+  },
+  ai: {
+    image: "/images/theme-agents.jpg",
+    color: "#FF9EB4",
+    keywords: ["Agents", "Vision", "ML"],
+    spine: "AI / ML",
+    position: "center 38%",
   },
   cyber: {
     image: "/images/theme-shadow.jpg",
@@ -39,22 +53,8 @@ const TRACK_VISUALS: Record<
     spine: "Cyber",
     position: "center 46%",
   },
-  fintech: {
-    image: "/images/about-crowd.jpg",
-    color: "#C9A4C4",
-    keywords: ["Payments", "Rails", "DeFi"],
-    spine: "Fintech",
-    position: "center 54%",
-  },
-  health: {
-    image: "/images/theme-human.jpg",
-    color: "#8ED19A",
-    keywords: ["Diagnostics", "Edge Care", "Access"],
-    spine: "Health",
-    position: "center 30%",
-  },
   open: {
-    image: "/images/about-hall.jpg",
+    image: "/images/theme-open.jpg",
     color: "#E82342",
     keywords: ["Hardware", "Space", "Climate"],
     spine: "Open",
@@ -87,9 +87,7 @@ export function Tracks() {
           </Reveal>
           <Reveal className="tracks-head-right" delay={120}>
             <p className="body-copy">
-              Pick your battlefield. Every track is an open invitation to build
-              something that outlives the night — with mentors, APIs and prize
-              money waiting on the other side.
+              Pick your arena. Mentors and prize money on the line.
             </p>
           </Reveal>
         </div>

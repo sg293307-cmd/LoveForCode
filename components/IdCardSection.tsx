@@ -172,9 +172,8 @@ export function IdCardSection() {
                 </span>
               </h2>
               <p className="body-copy" style={{ marginTop: 18 }}>
-                Every legend needs a face. Type in your details, upload a photo
-                and walk away with a Zero Hour participant pass — ready for your
-                feed.
+                Type in your details, upload a photo and download your Zero
+                Hour pass.
               </p>
             </Reveal>
 
@@ -266,7 +265,7 @@ export function IdCardSection() {
                     size={12}
                     style={{ display: "inline", verticalAlign: "-2px", marginRight: 6 }}
                   />
-                  Exports as a 1080 × 1500 PNG. Portrait or square photos look best.
+                  Exports as a 1080 × 1500 PNG.
                 </span>
               </div>
             </Reveal>

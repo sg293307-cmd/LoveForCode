@@ -30,21 +30,21 @@ const TRIPTYCH = [
   {
     tag: "Edition 02",
     title: "Zero Hour",
-    desc: "36 hours of relentless building, midnight demos and live mentorship under the lights.",
+    desc: "36 hours of building, demos and live mentorship.",
     href: "/#about",
     cta: "Read the story",
   },
   {
     tag: "Organizers",
     title: "Web & Coding Club",
-    desc: "NIT Patna's student collective for engineers, designers and open-source builders.",
+    desc: "NIT Patna's student builders and designers.",
     href: "/#tracks",
     cta: "Explore arenas",
   },
   {
     tag: "Pass",
     title: "Participant ID",
-    desc: "Generate your official high-resolution Zero Hour pass ready for check-in and socials.",
+    desc: "Generate your Zero Hour participant pass.",
     href: "/#id-card",
     cta: "Create yours",
   },
@@ -111,9 +111,7 @@ export function Footer({ compact = false }: { compact?: boolean }) {
               </div>
               <div className="final-cta-right">
                 <p className="body-copy">
-                  Seats are limited and the clock is already moving. Grab your
-                  team, pick your arena and register before doors close on 20
-                  January 2027.
+                  Grab your team and register before 20 January 2027.
                 </p>
                 <MagneticButton
                   as="link"
@@ -132,10 +130,10 @@ export function Footer({ compact = false }: { compact?: boolean }) {
         <div className="badge-divider" aria-hidden="true">
           <span className="badge-divider-line" />
           <div className="badge-divider-icons">
-            <TrackBadge variant="ai" size={28} />
             <TrackBadge variant="web" size={28} />
-            <TrackBadge variant="cyber" size={28} />
-            <TrackBadge variant="fintech" size={28} />
+            <TrackBadge variant="app" size={28} />
+            <TrackBadge variant="blockchain" size={28} />
+            <TrackBadge variant="ai" size={28} />
           </div>
           <span className="badge-divider-line" />
         </div>
@@ -181,8 +179,7 @@ export function Footer({ compact = false }: { compact?: boolean }) {
               </span>
             </Link>
             <p className="body-copy" style={{ fontSize: 14.5, maxWidth: "34ch" }}>
-              The second edition of the flagship hackathon by Web &amp; Coding
-              Club, NIT Patna. Thirty-six hours of building after dark.
+              The flagship 36-hour hackathon by Web &amp; Coding Club, NIT Patna.
             </p>
           </div>
 

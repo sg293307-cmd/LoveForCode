@@ -364,102 +364,6 @@
     var(--void);
 }
 
-/* Expanding Portal Backdrop Layer (driven by ScrollTrigger) */
-.hero-expand-media {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-}
-
-.hero-portal-stage {
-  position: relative;
-  width: min(26vw, 310px);
-  aspect-ratio: 4 / 5;
-  pointer-events: all;
-  cursor: grab;
-  touch-action: pan-y;
-  will-change: transform;
-}
-.hero-portal-stage:active {
-  cursor: grabbing;
-}
-
-/* 5 Offset Pastel Backing Plates (Bitwip stack signature in LFC palette) */
-.hero-plate {
-  position: absolute;
-  inset: 0;
-  border-radius: 26px;
-  pointer-events: none;
-  will-change: transform;
-  box-shadow: 0 22px 54px -22px rgba(0, 0, 0, 0.65);
-}
-.hero-plate-1 { background: var(--petal-plum); transform: rotate(-10deg) translate(-18px, 14px); }
-.hero-plate-2 { background: var(--petal-coral); transform: rotate(8deg) translate(16px, 10px); }
-.hero-plate-3 { background: var(--petal-gold); transform: rotate(-6deg) translate(-10px, -10px); }
-.hero-plate-4 { background: var(--petal-rose); transform: rotate(5deg) translate(12px, -8px); }
-.hero-plate-5 { background: var(--crimson); transform: rotate(-2.5deg) translate(-4px, 4px); }
-
-.hero-portal-card {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  border-radius: 26px;
-  overflow: hidden;
-  background: var(--wine-900);
-  border: 1px solid rgba(251, 245, 238, 0.18);
-  box-shadow: 0 36px 80px -28px rgba(0, 0, 0, 0.85);
-  transform: rotate(3.5deg);
-  will-change: transform, border-radius;
-}
-
-.hero-portal-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: contrast(1.06) saturate(1.1);
-}
-
-.hero-portal-tint {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(11, 3, 5, 0.1) 0%, rgba(193, 18, 44, 0.24) 65%, rgba(11, 3, 5, 0.62) 100%);
-  pointer-events: none;
-}
-
-.hero-portal-badge {
-  position: absolute;
-  left: 14px;
-  bottom: 14px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: rgba(11, 3, 5, 0.78);
-  border: 1px solid rgba(251, 245, 238, 0.2);
-  backdrop-filter: blur(8px);
-  font-family: var(--f-label);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--goldlight);
-}
-
-.hero-tilt-hint {
-  display: none;
-  margin-top: 12px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: var(--crimson);
-  color: #fffaf5;
-  font-family: var(--f-label);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
 /* Full-bleed Scrim for Manifesto Phase */
 .hero-scrim {
   position: absolute;
@@ -674,23 +578,7 @@
   .hero-sticky {
     position: relative;
     height: auto;
-    min-height: 100svh;
-    padding-bottom: 34px;
-  }
-  .hero-expand-media {
-    position: relative;
-    inset: auto;
-    order: 2;
-    padding: 28px 20px 10px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  .hero-portal-stage {
-    width: min(74vw, 290px);
-  }
-  .hero-tilt-hint {
-    display: inline-flex;
+    padding-bottom: 18px;
   }
   .hero-scrim,
   .hero-manifesto {
@@ -703,7 +591,7 @@
     gap: 18px;
   }
   .hero-row-top {
-    gap: 0.24em;
+    gap: clamp(10px, 3vw, 18px);
   }
   .hero-word {
     font-size: clamp(2.8rem, 15vw, 4.8rem);

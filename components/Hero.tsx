@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -14,17 +13,13 @@ const MANIFESTO_WORDS: Array<{ text: string; serif?: boolean; accent?: boolean }
   { text: "Thirty-six" },
   { text: "hours." },
   { text: "Six" },
-  { text: "arenas." },
+  { text: "tracks." },
   { text: "One" },
-  { text: "room", serif: true },
+  { text: "night", serif: true },
   { text: "built" },
   { text: "for" },
-  { text: "builders", serif: true },
-  { text: "who" },
-  { text: "come" },
-  { text: "alive" },
-  { text: "at" },
-  { text: "zero hour.", serif: true, accent: true },
+  { text: "zero", serif: true },
+  { text: "hour.", serif: true, accent: true },
 ];
 
 function pad(n: number) {
@@ -44,8 +39,6 @@ function getCountdown() {
 export function Hero() {
   const trackRef = useRef<HTMLElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
-  const portalStageRef = useRef<HTMLDivElement>(null);
-  const portalCardRef = useRef<HTMLDivElement>(null);
   const lockupRef = useRef<HTMLDivElement>(null);
   const leadRef = useRef<HTMLDivElement>(null);
   const stripRef = useRef<HTMLDivElement>(null);
@@ -77,14 +70,12 @@ export function Hero() {
     return () => window.clearInterval(id);
   }, []);
 
-  // Entrance + Sticky Scroll Scrub + Spring-Damper Card Drag/Tilt
+  // Entrance + sticky scroll-scrub manifesto
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const isDesktop = window.matchMedia("(min-width: 901px)").matches;
     const track = trackRef.current;
-    const portalStage = portalStageRef.current;
-    const portalCard = portalCardRef.current;
-    if (!track || !portalStage || !portalCard) return;
+    if (!track) return;
 
     const ctx = gsap.context(() => {
       if (reduced) return;
@@ -93,7 +84,7 @@ export function Hero() {
         const tl = gsap.timeline();
         tl.fromTo(
           lockupRef.current,
-          { scale: 0.86, opacity: 0 },
+          { scale: 0.9, opacity: 0 },
           { scale: 1, opacity: 1, duration: 0.9, ease: "expo.out" }
         )
           .fromTo(
@@ -107,19 +98,6 @@ export function Hero() {
             { x: -64 },
             { x: 0, duration: 0.95, ease: "power3.inOut" },
             "<"
-          )
-          .fromTo(
-            ".hero-plate, .hero-portal-card",
-            { y: "-55vh", rotation: -12, opacity: 0 },
-            {
-              y: 0,
-              opacity: 1,
-              rotation: (i: number) => [-10, 8, -6, 5, -2.5, 3.5][i] ?? 0,
-              duration: 1.05,
-              stagger: 0.05,
-              ease: "power4.out",
-            },
-            "<0.12"
           )
           .fromTo(
             leadRef.current,
@@ -142,7 +120,7 @@ export function Hero() {
         playEntrance();
       }
 
-      // Desktop Sticky Scroll Scrub: zoom portal full-bleed & reveal manifesto word-by-word
+      // Desktop sticky scrub: clear the foreground and reveal the manifesto.
       if (isDesktop) {
         const scrubTl = gsap.timeline({
           scrollTrigger: {
@@ -155,33 +133,14 @@ export function Hero() {
         });
 
         scrubTl
-          .to(stripRef.current, { y: 40, opacity: 0, ease: "none" }, 0)
-          .to(leadRef.current, { y: -48, opacity: 0, ease: "none" }, 0)
-          .to(lockupRef.current, { y: -110, opacity: 0, scale: 0.94, ease: "none" }, 0.04)
-          .to(".hero-plate", { opacity: 0, scale: 0.75, ease: "none" }, 0.05)
+          .to(stripRef.current, { y: 40, opacity: 0, duration: 0.35, ease: "none" }, 0)
+          .to(leadRef.current, { y: -48, opacity: 0, duration: 0.35, ease: "none" }, 0)
           .to(
-            portalStage,
-            {
-              scale: () => {
-                const rect = portalStage.getBoundingClientRect();
-                const sx = window.innerWidth / Math.max(rect.width, 1);
-                const sy = window.innerHeight / Math.max(rect.height, 1);
-                return Math.max(sx, sy) * 1.08;
-              },
-              ease: "power2.inOut",
-            },
-            0.05
+            lockupRef.current,
+            { y: -110, opacity: 0, scale: 0.94, duration: 0.4, ease: "none" },
+            0
           )
-          .to(
-            portalCard,
-            {
-              rotation: 0,
-              borderRadius: "4px",
-              ease: "power2.inOut",
-            },
-            0.05
-          )
-          .to(scrimRef.current, { opacity: 1, ease: "none" }, 0.28)
+          .to(scrimRef.current, { opacity: 1, duration: 0.35, ease: "none" }, 0.15)
           .to(
             ".hero-m-word",
             {
@@ -191,100 +150,12 @@ export function Hero() {
               duration: 0.22,
               ease: "power3.out",
             },
-            0.38
+            0.48
           );
       }
     }, trackRef);
 
-    // Interactive Spring-Damper Drag + Velocity Tilt on the Portal Card Stack
-    const fine = window.matchMedia("(pointer: fine)").matches;
-    const plates = Array.from(portalStage.querySelectorAll(".hero-plate")) as HTMLElement[];
-    let dragging = false;
-    let startX = 0;
-    let startY = 0;
-    let px = 0;
-    let py = 0;
-    let vx = 0;
-    let vy = 0;
-    let tx = 0;
-    let ty = 0;
-    let rafId = 0;
-
-    const tick = () => {
-      const K = 260;
-      const C = 10.5;
-      const dt = 0.016;
-
-      if (!dragging) {
-        const ax = -K * (px - tx) - C * vx;
-        const ay = -K * (py - ty) - C * vy;
-        vx += ax * dt;
-        vy += ay * dt;
-        px += vx * dt;
-        py += vy * dt;
-      }
-
-      const moved = Math.abs(px) > 0.05 || Math.abs(py) > 0.05 || Math.abs(vx) > 0.05 || Math.abs(vy) > 0.05;
-      if (moved) {
-        portalCard.style.transform = `translate3d(${px.toFixed(2)}px, ${py.toFixed(2)}px, 0) rotate(${(3.5 + px * 0.06).toFixed(2)}deg)`;
-        plates.forEach((plate, idx) => {
-          const factor = 0.18 + (plates.length - idx) * 0.11;
-          const baseRot = [-10, 8, -6, 5, -2.5][idx] ?? 0;
-          const baseX = [-18, 16, -10, 12, -4][idx] ?? 0;
-          const baseY = [14, 10, -10, -8, 4][idx] ?? 0;
-          plate.style.transform = `translate3d(${(baseX + px * factor).toFixed(1)}px, ${(baseY + py * factor).toFixed(1)}px, 0) rotate(${(baseRot + px * factor * 0.05).toFixed(2)}deg)`;
-        });
-      }
-
-      rafId = requestAnimationFrame(tick);
-    };
-
-    const onPointerDown = (e: PointerEvent) => {
-      dragging = true;
-      startX = e.clientX - px;
-      startY = e.clientY - py;
-      portalStage.setPointerCapture(e.pointerId);
-    };
-    const onPointerMoveStage = (e: PointerEvent) => {
-      if (!dragging) return;
-      const rawX = e.clientX - startX;
-      const rawY = e.clientY - startY;
-      // Elastic resistance
-      px = rawX * 0.72;
-      py = rawY * 0.72;
-    };
-    const onPointerUp = () => {
-      dragging = false;
-      tx = 0;
-      ty = 0;
-    };
-
-    const onWindowMove = (e: PointerEvent) => {
-      if (!fine || dragging || window.scrollY > 180) return;
-      const nx = (e.clientX / window.innerWidth - 0.5) * 2;
-      const ny = (e.clientY / window.innerHeight - 0.5) * 2;
-      tx = nx * 14;
-      ty = ny * 10;
-    };
-
-    if (!reduced) {
-      rafId = requestAnimationFrame(tick);
-      portalStage.addEventListener("pointerdown", onPointerDown);
-      portalStage.addEventListener("pointermove", onPointerMoveStage);
-      portalStage.addEventListener("pointerup", onPointerUp);
-      portalStage.addEventListener("pointercancel", onPointerUp);
-      window.addEventListener("pointermove", onWindowMove, { passive: true });
-    }
-
-    return () => {
-      cancelAnimationFrame(rafId);
-      portalStage.removeEventListener("pointerdown", onPointerDown);
-      portalStage.removeEventListener("pointermove", onPointerMoveStage);
-      portalStage.removeEventListener("pointerup", onPointerUp);
-      portalStage.removeEventListener("pointercancel", onPointerUp);
-      window.removeEventListener("pointermove", onWindowMove);
-      ctx.revert();
-    };
+    return () => ctx.revert();
   }, []);
 
   const spinStar = () => {
@@ -305,34 +176,6 @@ export function Hero() {
       aria-label="Love For Code 2.0 — Zero Hour"
     >
       <div ref={stickyRef} className="hero-sticky">
-        {/* Expanding Stacked Showreel Portal */}
-        <div className="hero-expand-media">
-          <div
-            ref={portalStageRef}
-            className="hero-portal-stage"
-            data-cursor="Drag"
-            aria-label="Interactive showcase card"
-          >
-            <div className="hero-plate hero-plate-1" aria-hidden="true" />
-            <div className="hero-plate hero-plate-2" aria-hidden="true" />
-            <div className="hero-plate hero-plate-3" aria-hidden="true" />
-            <div className="hero-plate hero-plate-4" aria-hidden="true" />
-            <div className="hero-plate hero-plate-5" aria-hidden="true" />
-            <div ref={portalCardRef} className="hero-portal-card">
-              <Image
-                src="/images/poster-lfc.jpg"
-                alt="Love For Code 2.0 Zero Hour stage atmosphere"
-                fill
-                priority
-                sizes="(max-width: 900px) 75vw, 310px"
-              />
-              <div className="hero-portal-tint" aria-hidden="true" />
-              <span className="hero-portal-badge">36H · Live Sprint</span>
-            </div>
-          </div>
-          <span className="hero-tilt-hint">Drag to tilt</span>
-        </div>
-
         {/* Scrim & Scroll-Revealed Manifesto */}
         <div ref={scrimRef} className="hero-scrim" aria-hidden="true" />
         <div className="hero-manifesto" aria-hidden="true">
@@ -356,7 +199,7 @@ export function Hero() {
               Web &amp; Coding Club · NIT Patna
             </span>
             <p className="hero-lead-sub">
-              The second edition of our flagship 36-hour hackathon. Think. Build. Innovate.
+              The flagship 36-hour hackathon. Think. Build. Innovate.
             </p>
           </div>
 
@@ -399,7 +242,7 @@ export function Hero() {
               Dates <em>12–14 Feb 2027</em>
             </span>
             <span className="hero-meta-item is-gold">
-              Prize Pool <em>₹2,50,000+</em>
+              Prize Pool <em>₹17,000</em>
             </span>
             <span className="hero-meta-item">
               NIT Patna (IST) <em>{istTime}</em>

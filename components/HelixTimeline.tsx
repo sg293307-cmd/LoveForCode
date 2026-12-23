@@ -674,7 +674,7 @@ export function HelixTimeline({
         </div>
 
         <div className="helix-hint" aria-hidden="true">
-          {isMobile ? "Swipe left or right to orbit" : "Scroll to orbit · Click any panel"}
+          {isMobile ? "Swipe to orbit" : "Scroll to orbit"}
         </div>
       </div>
     </div>

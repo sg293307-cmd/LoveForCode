@@ -24,7 +24,15 @@ export function Starburst({
   );
 }
 
-export type BadgeVariant = "ai" | "web" | "cyber" | "fintech" | "health" | "open";
+export type BadgeVariant =
+  | "ai"
+  | "web"
+  | "cyber"
+  | "fintech"
+  | "health"
+  | "open"
+  | "app"
+  | "blockchain";
 
 const BADGE_COLOR: Record<BadgeVariant, string> = {
   ai: "#FF9EB4",      // petal-rose
@@ -33,6 +41,8 @@ const BADGE_COLOR: Record<BadgeVariant, string> = {
   fintech: "#C9A4C4", // petal-plum
   health: "#8ED19A",  // soft sage
   open: "#E82342",    // crimson bright
+  app: "#8ED19A",     // soft sage
+  blockchain: "#C9A4C4", // petal-plum
 };
 
 export function TrackBadge({
@@ -101,6 +111,14 @@ export function TrackBadge({
           d="M24 2C25.8 14.5 33.5 22.2 46 24 33.5 25.8 25.8 33.5 24 46 22.2 33.5 14.5 25.8 2 24 14.5 22.2 22.2 14.5 24 2Z"
           fill={fill}
         />
+      )}
+      {variant === "app" && (
+        /* Rounded app icon tile */
+        <rect x="11" y="5" width="26" height="38" rx="8" fill={fill} />
+      )}
+      {variant === "blockchain" && (
+        /* Linked hex block */
+        <path d="M24 4l17 10v20L24 44 7 34V14z" fill={fill} />
       )}
       <circle cx="24" cy="24" r="4.2" fill="#0B0305" fillOpacity="0.88" />
     </svg>

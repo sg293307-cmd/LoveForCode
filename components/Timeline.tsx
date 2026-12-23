@@ -79,8 +79,7 @@ export function Timeline() {
           </Reveal>
           <Reveal className="timeline-head-right" delay={100}>
             <p className="body-copy">
-              Every great night has a beginning. Scroll through the orbital
-              timeline — from first sign-up to the final spotlight at NIT Patna.
+              From first sign-up to the final spotlight at NIT Patna.
             </p>
           </Reveal>
         </div>

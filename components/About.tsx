@@ -8,24 +8,24 @@ const PILLARS = [
   {
     index: "01",
     title: "36 Hours",
-    desc: "One unbroken sprint from dusk till the final demo — fueled by chai, code and stubborn belief.",
+    desc: "One unbroken sprint from dusk to final demo.",
   },
   {
     index: "02",
     title: "Mentors",
-    desc: "Engineers and founders on the floor through the night to pressure-test your ideas.",
+    desc: "Engineers and founders on the floor all night.",
   },
   {
     index: "03",
     title: "The Stage",
-    desc: "Ship a working build, pitch it under the lights and let the room decide.",
+    desc: "Ship a working build and pitch it under the lights.",
   },
 ];
 
 const STATS = [
   { value: "36", unit: "H", label: "Hours non-stop" },
   { value: "06", unit: "", label: "Tracks to conquer" },
-  { value: "2.5L", unit: "+", prefix: "₹", label: "Prize pool & credits" },
+  { value: "17K", unit: "", prefix: "₹", label: "Prize pool" },
   { value: "500", unit: "+", label: "Builders in the room" },
 ];
 
@@ -66,19 +66,12 @@ export function About() {
         <div className="about-split">
           <Reveal className="about-copy-col" delay={80}>
             <p className="lead">
-              Love For Code 2.0 — Zero Hour is the flagship hackathon by the Web
-              &amp; Coding Club, NIT Patna.
+              Zero Hour is the flagship hackathon by Web &amp; Coding Club, NIT
+              Patna.
             </p>
             <p className="body-copy">
-              Built for the ones who do their clearest thinking when the rest of
-              the world has logged off — thirty-six hours of building, breaking
-              and rebuilding until the first light hits the final demo.
-            </p>
-            <p className="body-copy">
-              What began as a simple idea — learn to build by building together
-              against the clock — is now a room full of designers, engineers,
-              first-time hackers and night owls chasing the moment it finally
-              works.
+              Thirty-six hours of building, breaking and rebuilding until the
+              final demo.
             </p>
             <Link href="/register" className="lnk" style={{ alignSelf: "flex-start", marginTop: 6 }}>
               Join the second edition <ArrowUpRight size={16} />

@@ -71,8 +71,7 @@ export function Sponsors() {
           </Reveal>
           <Reveal className="sponsors-head-right" delay={100}>
             <p className="body-copy">
-              Zero Hour runs on the generosity of companies and communities who
-              believe the next great build is already out there.
+              Backed by companies and communities behind the next great build.
             </p>
           </Reveal>
         </div>
@@ -103,9 +102,8 @@ export function Sponsors() {
             <div>
               <h3 className="h3">Want your name in lights?</h3>
               <p className="body-copy" style={{ marginTop: 8 }}>
-                Reach hundreds of India&apos;s sharpest student builders for
-                thirty-six hours straight. Title, gold and community packages
-                available.
+                Reach India&apos;s sharpest student builders for thirty-six
+                hours straight.
               </p>
             </div>
             <MagneticButton

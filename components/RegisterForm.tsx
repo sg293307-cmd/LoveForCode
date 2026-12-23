@@ -128,9 +128,7 @@ export function RegisterForm() {
               </span>
             </h1>
             <p className="body-copy" style={{ marginTop: 22 }}>
-              One form, one team, thirty-six hours. Tell us who you are and what
-              you want to build — we&apos;ll take care of the rest, from mentors
-              to midnight chai.
+              Tell us who you are and what you want to build.
             </p>
             <div className="register-meta">
               <div className="register-meta-row">
@@ -173,10 +171,8 @@ export function RegisterForm() {
                   See you at Zero Hour, {saved.fullName.split(" ")[0]}.
                 </h3>
                 <p className="body-copy">
-                  Your spot for <strong>{saved.teamName}</strong> in{" "}
-                  <strong>{saved.track}</strong> is locked in. Confirmation
-                  details were recorded for {saved.email}. Keep your team ID
-                  safe for updates and check-in.
+                  Your spot in <strong>{saved.track}</strong> is locked in. Save
+                  your team ID for check-in.
                 </p>
                 <div className="reg-success-id">{saved.id}</div>
                 <div className="reg-success-actions">
@@ -299,8 +295,8 @@ export function RegisterForm() {
                     onChange={(e) => setField("agree", e.target.checked)}
                   />
                   <span>
-                    We agree to the Love For Code code of conduct — original work,
-                    open collaboration and zero tolerance for harassment.
+                    We agree to the Love For Code code of conduct — original
+                    work, open collaboration and zero harassment.
                   </span>
                 </label>
 

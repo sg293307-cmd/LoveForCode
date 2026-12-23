@@ -5,41 +5,23 @@ const PODIUM = [
   {
     rank: "02",
     place: "First Runner-Up",
-    amount: "₹50,000",
+    amount: "₹5,000",
     note: "A breath behind the champion.",
     winner: false,
-    perks: [
-      "Cash prize of ₹50,000",
-      "Cloud & API credits",
-      "Mentor office hours",
-      "Premium sponsor swag",
-    ],
   },
   {
     rank: "01",
     place: "Champion",
-    amount: "₹1,00,000",
+    amount: "₹7,000",
     note: "The last team standing.",
     winner: true,
-    perks: [
-      "Cash prize of ₹1,00,000",
-      "Six-month mentorship & incubation",
-      "Cloud credits worth $10,000",
-      "The Zero Hour trophy",
-    ],
   },
   {
     rank: "03",
     place: "Second Runner-Up",
-    amount: "₹25,000",
+    amount: "₹3,000",
     note: "On the podium, under the lights.",
     winner: false,
-    perks: [
-      "Cash prize of ₹25,000",
-      "Cloud credits & tooling",
-      "Mentor session",
-      "Swag kit",
-    ],
   },
 ];
 
@@ -65,9 +47,9 @@ export function Prizes() {
           </Reveal>
           <Reveal className="prizes-total" delay={100}>
             <div className="prizes-total-num">
-              <em>₹</em>2,50,000<em>+</em>
+              <em>₹</em>17,000
             </div>
-            <span>Total prize pool · cash, credits &amp; more</span>
+            <span>Total prize pool</span>
           </Reveal>
         </div>
 
@@ -87,45 +69,20 @@ export function Prizes() {
                 </div>
                 <p className="prize-amount">{prize.amount}</p>
                 <p className="prize-note">{prize.note}</p>
-                <ul className="prize-perks">
-                  {prize.perks.map((perk) => (
-                    <li key={perk}>{perk}</li>
-                  ))}
-                </ul>
               </article>
             </Reveal>
           ))}
         </div>
 
-        <div className="prize-extras">
-          <Reveal className="prize-strip">
-            <span className="label">Best in each track</span>
-            <h3 className="h3">Six track winners. ₹10,000 each.</h3>
-            <p className="body-copy">
-              Six arenas, six winners — one for every track on the roster.
-            </p>
-            <div className="prize-chips">
-              <span className="prize-chip">AI / ML</span>
-              <span className="prize-chip">Web &amp; App</span>
-              <span className="prize-chip">Cybersecurity</span>
-              <span className="prize-chip">Fintech</span>
-              <span className="prize-chip">HealthTech</span>
-              <span className="prize-chip">Open Innovation</span>
+        <Reveal delay={80}>
+          <div className="prize-best">
+            <div>
+              <span className="label">Special award</span>
+              <h3 className="h3">Best 1st Year Team</h3>
             </div>
-          </Reveal>
-
-          <Reveal className="prize-strip" delay={90}>
-            <span className="label">Special awards</span>
-            <h3 className="h3">Stand out, even in the dark.</h3>
-            <p className="body-copy">
-              Best UI/UX · Best Freshman Team · Best Use of AI · People&apos;s
-              Choice.
-            </p>
-            <div className="prize-chips">
-              <span className="prize-chip">₹15,000 pool</span>
-            </div>
-          </Reveal>
-        </div>
+            <p className="prize-best-amount">₹2,000</p>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

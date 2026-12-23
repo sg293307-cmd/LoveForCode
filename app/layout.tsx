@@ -35,7 +35,7 @@ const grotesk = Space_Grotesk({
 export const metadata: Metadata = {
   title: "Love For Code 2.0 // Zero Hour",
   description:
-    "Love For Code 2.0 — Zero Hour. The second edition of the flagship hackathon by Web & Coding Club, NIT Patna. 36 hours, 6 tracks, ₹2.5L+ prize pool. 12–14 February 2027.",
+    "Love For Code 2.0 — Zero Hour. The second edition of the flagship hackathon by Web & Coding Club, NIT Patna. 36 hours, 6 tracks, ₹17,000 prize pool. 12–14 February 2027.",
   keywords: [
     "Love For Code",
     "Zero Hour",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Love For Code 2.0 // Zero Hour",
     description:
-      "Think. Build. Innovate. 36 hours, 6 tracks and a ₹2.5L+ prize pool at NIT Patna. 12–14 February 2027.",
+      "Think. Build. Innovate. 36 hours, 6 tracks and a ₹17,000 prize pool at NIT Patna. 12–14 February 2027.",
     type: "website",
   },
 };

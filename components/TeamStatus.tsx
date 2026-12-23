@@ -56,8 +56,7 @@ export function TeamStatus() {
           </Reveal>
           <Reveal className="status-head-right" delay={100}>
             <p className="body-copy">
-              Every squad has a signal. Enter your team ID to see where you
-              stand in the dark — stage, score, rank and the road ahead.
+              Enter your team ID to check your stage, score and rank.
             </p>
           </Reveal>
         </div>
@@ -114,15 +113,11 @@ export function TeamStatus() {
               <div className="status-info-cards">
                 <div className="status-info-card">
                   <strong>Live updates</strong>
-                  <span>
-                    Status refreshes every time a round closes — no reload needed.
-                  </span>
+                  <span>Updates after every round.</span>
                 </div>
                 <div className="status-info-card">
                   <strong>Need help?</strong>
-                  <span>
-                    Ping the help desk at NIT Patna or write to hello@loveforcode.in.
-                  </span>
+                  <span>Write to hello@loveforcode.in.</span>
                 </div>
               </div>
             </Reveal>
@@ -154,11 +149,7 @@ export function TeamStatus() {
                       Silence.
                     </span>
                     <h3>No team found with that ID.</h3>
-                    <p>
-                      Check the spelling — IDs look like LFC-0427 and are shared
-                      in your registration confirmation. Try one of the demo IDs
-                      to see a live signal.
-                    </p>
+                    <p>IDs look like LFC-0427. Check the spelling or try a demo ID above.</p>
                   </div>
                 </>
               ) : team ? (
