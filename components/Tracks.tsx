@@ -1,17 +1,23 @@
 "use client";
 
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowUpRight, X } from "lucide-react";
 import { TRACKS } from "@/lib/data";
+import themeTime from "../public/images/theme-time.jpg";
+import themeHuman from "../public/images/theme-human.jpg";
+import themeFinance from "../public/images/theme-finance.jpg";
+import themeAgents from "../public/images/theme-agents.jpg";
+import themeShadow from "../public/images/theme-shadow.jpg";
+import themeOpen from "../public/images/theme-open.jpg";
 import { Starburst } from "./BrandShapes";
 import { Reveal } from "./Reveal";
 
 const TRACK_VISUALS: Record<
   (typeof TRACKS)[number]["icon"],
   {
-    image: string;
+    image: StaticImageData;
     color: string;
     keywords: string[];
     spine: string;
@@ -19,42 +25,42 @@ const TRACK_VISUALS: Record<
   }
 > = {
   web: {
-    image: "/images/theme-time.jpg",
+    image: themeTime,
     color: "#F2CD7C",
     keywords: ["Frontend", "Full-stack", "Realtime"],
     spine: "Web",
     position: "center 50%",
   },
   app: {
-    image: "/images/theme-human.jpg",
+    image: themeHuman,
     color: "#8ED19A",
     keywords: ["iOS", "Android", "Cross-platform"],
     spine: "App",
     position: "center 32%",
   },
   blockchain: {
-    image: "/images/theme-finance.jpg",
+    image: themeFinance,
     color: "#C9A4C4",
     keywords: ["Web3", "DeFi", "Smart Contracts"],
     spine: "Blockchain",
     position: "center 55%",
   },
   ai: {
-    image: "/images/theme-agents.jpg",
+    image: themeAgents,
     color: "#FF9EB4",
     keywords: ["Agents", "Vision", "ML"],
     spine: "AI / ML",
     position: "center 38%",
   },
   cyber: {
-    image: "/images/theme-shadow.jpg",
+    image: themeShadow,
     color: "#F4B6A8",
     keywords: ["Defense", "Crypto", "Zero-Trust"],
     spine: "Cyber",
     position: "center 46%",
   },
   open: {
-    image: "/images/theme-open.jpg",
+    image: themeOpen,
     color: "#E82342",
     keywords: ["Hardware", "Space", "Climate"],
     spine: "Open",
@@ -110,6 +116,7 @@ export function Tracks() {
                       src={meta.image}
                       alt=""
                       fill
+                      placeholder="blur"
                       sizes="(max-width: 900px) 100vw, 56vw"
                       style={{ objectPosition: meta.position }}
                     />

@@ -79,6 +79,7 @@ Open [http://localhost:3000](http://localhost:3000).
 | `npm run build` | Create a production build |
 | `npm run start` | Serve the production build |
 | `npm run typecheck` | Run TypeScript with `tsc --noEmit` |
+| `npm run analyze` | Open the Next.js/Turbopack bundle analyzer |
 
 ## Project Structure
 
@@ -99,7 +100,9 @@ components/
   Tracks.tsx            Six-track accordion rail
   Themes.tsx            3D coverflow theme carousel
   Prizes.tsx            Podium and special award
-  Timeline.tsx          Timeline section wrapper
+  Timeline.tsx          Timeline section shell (server component)
+  TimelineClock.tsx     Live countdown strip client island
+  HelixTimelineMount.tsx Lazy-mounts the helix near the viewport (IntersectionObserver)
   HelixTimeline.tsx     Three.js helix timeline + WebGL fallback
   IdCardSection.tsx     Interactive ID card builder and PNG export
   IdCardArt.tsx         ID card artwork
@@ -135,7 +138,7 @@ npm run build
 npm run start
 ```
 
-`/` and `/register` are statically prerendered. `next.config.ts` disables image optimization (`images.unoptimized: true`) and hides Next.js dev indicators.
+`/` and `/register` are statically prerendered. `next.config.ts` enables Next's image optimizer with AVIF/WebP output, so production deployment needs a Node server (`npm run start` / Vercel) rather than a purely static file host unless you pre-generate optimized images. Next.js dev indicators are hidden.
 
 ## Contact
 

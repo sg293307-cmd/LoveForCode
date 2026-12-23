@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
-import { toPng } from "html-to-image";
 import { Download, RotateCcw, Upload } from "lucide-react";
 import { TRACKS } from "@/lib/data";
 import { Starburst } from "./BrandShapes";
@@ -132,6 +131,7 @@ export function IdCardSection() {
       );
       const node = exportRef.current;
       if (!node) throw new Error("Export stage not ready");
+      const { toPng } = await import("html-to-image");
       const dataUrl = await toPng(node, {
         width: CARD_W,
         height: CARD_H,

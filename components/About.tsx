@@ -1,6 +1,12 @@
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import aboutHall from "../public/images/about-hall.jpg";
+import aboutCrowd from "../public/images/about-crowd.jpg";
+import themeAgents from "../public/images/theme-agents.jpg";
+import themeTime from "../public/images/theme-time.jpg";
+import themeShadow from "../public/images/theme-shadow.jpg";
+import themeHuman from "../public/images/theme-human.jpg";
 import { Starburst } from "./BrandShapes";
 import { Reveal } from "./Reveal";
 
@@ -30,16 +36,16 @@ const STATS = [
 ];
 
 const MARQUEE_IMAGES: Array<{
-  src: string;
+  src: StaticImageData;
   alt: string;
   shape: "is-portrait" | "is-square" | "is-wide";
 }> = [
-  { src: "/images/about-hall.jpg", alt: "Final pitch stage at NIT Patna", shape: "is-wide" },
-  { src: "/images/theme-agents.jpg", alt: "Autonomous AI showcase", shape: "is-portrait" },
-  { src: "/images/about-crowd.jpg", alt: "Builders collaborating overnight", shape: "is-square" },
-  { src: "/images/theme-time.jpg", alt: "Countdown hourglass mood", shape: "is-portrait" },
-  { src: "/images/theme-shadow.jpg", alt: "Late-night code sprint", shape: "is-wide" },
-  { src: "/images/theme-human.jpg", alt: "Human-centered VR build", shape: "is-square" },
+  { src: aboutHall, alt: "Final pitch stage at NIT Patna", shape: "is-wide" },
+  { src: themeAgents, alt: "Autonomous AI showcase", shape: "is-portrait" },
+  { src: aboutCrowd, alt: "Builders collaborating overnight", shape: "is-square" },
+  { src: themeTime, alt: "Countdown hourglass mood", shape: "is-portrait" },
+  { src: themeShadow, alt: "Late-night code sprint", shape: "is-wide" },
+  { src: themeHuman, alt: "Human-centered VR build", shape: "is-square" },
 ];
 
 export function About() {
@@ -107,16 +113,24 @@ export function About() {
       {/* Full-bleed horizontal photo strip marquee (pauses on hover) */}
       <div className="about-marquee-wrap" aria-label="Event atmosphere gallery">
         <div className="about-marquee-track">
-          {[...MARQUEE_IMAGES, ...MARQUEE_IMAGES].map((img, i) => (
-            <div className={`marquee-tile ${img.shape}`} key={`${img.src}-${i}`}>
-              <Image
-                src={img.src}
-                alt={img.alt}
-                fill
-                sizes="(max-width: 768px) 75vw, 32vw"
-              />
-            </div>
-          ))}
+          {[...MARQUEE_IMAGES, ...MARQUEE_IMAGES].map((img, i) => {
+            const isDuplicate = i >= MARQUEE_IMAGES.length;
+            return (
+              <div
+                className={`marquee-tile ${img.shape}`}
+                key={`${img.src.src}-${i}`}
+                aria-hidden={isDuplicate || undefined}
+              >
+                <Image
+                  src={img.src}
+                  alt={isDuplicate ? "" : img.alt}
+                  fill
+                  placeholder="blur"
+                  sizes="(max-width: 768px) 75vw, 32vw"
+                />
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

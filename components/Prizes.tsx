@@ -1,6 +1,3 @@
-"use client";
-
-import { useState } from "react";
 import { Starburst } from "./BrandShapes";
 import { Reveal } from "./Reveal";
 
@@ -51,8 +48,6 @@ const PODIUM: PrizeItem[] = [
 const MOBILE_ORDER = [PODIUM[1], PODIUM[0], PODIUM[2]];
 
 export function Prizes() {
-  const [hovered, setHovered] = useState<string | null>(null);
-
   return (
     <section className="band band-dark" id="prizes">
       <div className="wrap">
@@ -82,7 +77,6 @@ export function Prizes() {
             className="prize-podium"
             role="list"
             aria-label="Hackathon podium prizes"
-            onMouseLeave={() => setHovered(null)}
           >
             <svg
               className="prize-podium-svg"
@@ -112,65 +106,43 @@ export function Prizes() {
               </defs>
 
               {/* Render non-winner sides first, then Champion on top so gold seam strokes sit cleanly above */}
-              {PODIUM.filter((p) => !p.winner).map((prize) => {
-                const isActive = hovered === prize.rank;
-                return (
-                  <path
-                    key={prize.rank}
-                    d={prize.path}
-                    className={`prize-panel-shape ${isActive ? "is-active" : ""}`}
-                    fill={
-                      isActive
-                        ? "url(#lfc-prize-side-hover)"
-                        : "url(#lfc-prize-side-fill)"
-                    }
-                    stroke={
-                      isActive
-                        ? "rgba(178, 65, 80, 0.52)"
-                        : "rgba(237, 230, 220, 0.14)"
-                    }
-                    strokeWidth={isActive ? 2 : 1.25}
-                    vectorEffect="non-scaling-stroke"
-                    onMouseEnter={() => setHovered(prize.rank)}
-                  />
-                );
-              })}
+              {PODIUM.filter((p) => !p.winner).map((prize) => (
+                <path
+                  key={prize.rank}
+                  d={prize.path}
+                  className={`prize-panel-shape prize-panel-shape--${prize.slot}`}
+                  fill="url(#lfc-prize-side-fill)"
+                  stroke="rgba(237, 230, 220, 0.14)"
+                  strokeWidth={1.25}
+                  vectorEffect="non-scaling-stroke"
+                />
+              ))}
 
-              {PODIUM.filter((p) => p.winner).map((prize) => {
-                const isActive = hovered === prize.rank;
-                return (
-                  <path
-                    key={prize.rank}
-                    d={prize.path}
-                    className={`prize-panel-shape is-winner ${isActive ? "is-active" : ""}`}
-                    fill={
-                      isActive
-                        ? "url(#lfc-prize-win-hover)"
-                        : "url(#lfc-prize-win-glow)"
-                    }
-                    stroke={
-                      isActive
-                        ? "rgba(204, 178, 126, 0.78)"
-                        : "rgba(204, 178, 126, 0.38)"
-                    }
-                    strokeWidth={isActive ? 2.25 : 1.5}
-                    vectorEffect="non-scaling-stroke"
-                    onMouseEnter={() => setHovered(prize.rank)}
-                  />
-                );
-              })}
+              {PODIUM.filter((p) => p.winner).map((prize) => (
+                <path
+                  key={prize.rank}
+                  d={prize.path}
+                  className={`prize-panel-shape is-winner prize-panel-shape--${prize.slot}`}
+                  fill="url(#lfc-prize-win-glow)"
+                  stroke="rgba(204, 178, 126, 0.38)"
+                  strokeWidth={1.5}
+                  vectorEffect="non-scaling-stroke"
+                />
+              ))}
 
               {/* Subtle top accent rules on each sharp rectangular edge */}
               <line
+                className="prize-rule prize-rule--left"
                 x1="0"
                 y1="64"
                 x2="390"
                 y2="64"
-                stroke={hovered === "02" ? "#b24150" : "rgba(237, 230, 220, 0.24)"}
+                stroke="rgba(237, 230, 220, 0.24)"
                 strokeWidth="2"
                 vectorEffect="non-scaling-stroke"
               />
               <line
+                className="prize-rule prize-rule--center"
                 x1="390"
                 y1="0"
                 x2="810"
@@ -180,27 +152,24 @@ export function Prizes() {
                 vectorEffect="non-scaling-stroke"
               />
               <line
+                className="prize-rule prize-rule--right"
                 x1="810"
                 y1="64"
                 x2="1200"
                 y2="64"
-                stroke={hovered === "03" ? "#b24150" : "rgba(237, 230, 220, 0.24)"}
+                stroke="rgba(237, 230, 220, 0.24)"
                 strokeWidth="2"
                 vectorEffect="non-scaling-stroke"
               />
             </svg>
 
-            {PODIUM.map((prize) => {
-              const isActive = hovered === prize.rank;
-              return (
+            {PODIUM.map((prize) => (
                 <article
                   key={prize.rank}
                   role="listitem"
                   className={`prize-slot prize-slot--${prize.slot} ${
                     prize.winner ? "is-winner" : ""
-                  } ${isActive ? "is-active" : ""}`}
-                  onMouseEnter={() => setHovered(prize.rank)}
-                  onFocus={() => setHovered(prize.rank)}
+                  }`}
                 >
                   <div className="prize-rank-row">
                     <span className="prize-rank">
@@ -215,8 +184,7 @@ export function Prizes() {
                   <p className="prize-amount">{prize.amount}</p>
                   <p className="prize-note">{prize.note}</p>
                 </article>
-              );
-            })}
+              ))}
           </div>
 
           {/* Mobile: Stacked sharp rectangular panels touching edge-to-edge, tapering narrower below */}

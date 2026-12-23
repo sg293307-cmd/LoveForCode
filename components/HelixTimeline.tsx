@@ -250,6 +250,11 @@ export function HelixTimeline({
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const mobileView = window.matchMedia("(max-width: 900px)").matches;
+    const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
+    const lowPower = mobileView || coarsePointer;
+    // Ambient drift and pointer parallax are costly and less useful on touch devices
+    const enableAmbient = !reduced && !coarsePointer;
+    const enableParallax = !reduced && !coarsePointer;
 
     const radius = mobileView ? HELIX_CONFIG.radiusMobile : HELIX_CONFIG.radiusDesktop;
     const panelHeight = mobileView
@@ -265,16 +270,17 @@ export function HelixTimeline({
     let renderer: THREE.WebGLRenderer;
     try {
       renderer = new THREE.WebGLRenderer({
-        antialias: true,
+        antialias: !coarsePointer,
         alpha: true,
-        powerPreference: "high-performance",
+        powerPreference: coarsePointer ? "default" : "high-performance",
       });
     } catch {
       setWebglOk(false);
       return;
     }
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    // Cap DPR lower on phones/coarse pointers to save fill rate and battery
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, lowPower ? 1.5 : 2));
     renderer.setSize(host.clientWidth || 1, host.clientHeight || 1);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     host.appendChild(renderer.domElement);
@@ -331,7 +337,10 @@ export function HelixTimeline({
 
       const texture = new THREE.CanvasTexture(canvas);
       texture.colorSpace = THREE.SRGBColorSpace;
-      texture.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+      texture.anisotropy = Math.min(
+        mobileView ? 2 : 4,
+        renderer.capabilities.getMaxAnisotropy()
+      );
 
       // Lazy-load optional photo and repaint texture cleanly
       if (slot.event.image) {
@@ -386,7 +395,6 @@ export function HelixTimeline({
     let mouseTargetY = 0;
     let mouseX = 0;
     let mouseY = 0;
-    let inView = true;
     let rafId = 0;
     let lastTime = performance.now();
     let elapsed = 0;
@@ -437,7 +445,7 @@ export function HelixTimeline({
 
     const onPointerMove = (e: PointerEvent) => {
       const rect = host.getBoundingClientRect();
-      if (rect.width > 0 && rect.height > 0) {
+      if (enableParallax && rect.width > 0 && rect.height > 0) {
         mouseTargetX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
         mouseTargetY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
       }
@@ -473,15 +481,6 @@ export function HelixTimeline({
       mouseTargetY = 0;
     };
 
-    // Pause rendering when off-screen
-    const io = new IntersectionObserver(
-      (entries) => {
-        inView = entries.some((entry) => entry.isIntersecting);
-      },
-      { threshold: 0.02 }
-    );
-    io.observe(stage);
-
     // Resize handling
     const ro = new ResizeObserver(() => {
       const width = host.clientWidth || 1;
@@ -498,7 +497,6 @@ export function HelixTimeline({
 
     const renderFrame = (now: number) => {
       rafId = requestAnimationFrame(renderFrame);
-      if (!inView) return;
 
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
@@ -507,12 +505,12 @@ export function HelixTimeline({
       const lerpFactor = reduced ? 0.35 : HELIX_CONFIG.damping;
       currentProgress += (targetProgressRef.current - currentProgress) * lerpFactor;
 
-      const driftYaw = reduced
-        ? 0
-        : Math.sin(elapsed * HELIX_CONFIG.idleDriftSpeed) * HELIX_CONFIG.idleDriftAmp;
-      const driftY = reduced
-        ? 0
-        : Math.cos(elapsed * HELIX_CONFIG.idleDriftSpeed * 0.7) * 0.04;
+      const driftYaw = enableAmbient
+        ? Math.sin(elapsed * HELIX_CONFIG.idleDriftSpeed) * HELIX_CONFIG.idleDriftAmp
+        : 0;
+      const driftY = enableAmbient
+        ? Math.cos(elapsed * HELIX_CONFIG.idleDriftSpeed * 0.7) * 0.04
+        : 0;
 
       // Rotate and lift the entire helix so active panel sits dead-center in front of camera
       const groupRotY = -currentProgress * totalRot + driftYaw;
@@ -520,11 +518,13 @@ export function HelixTimeline({
       helixGroup.rotation.y = groupRotY;
       helixGroup.position.y = groupPosY;
 
-      // Mouse parallax
-      mouseX += (mouseTargetX - mouseX) * 0.06;
-      mouseY += (mouseTargetY - mouseY) * 0.06;
-      camera.position.x = mouseX * (reduced ? 0 : HELIX_CONFIG.mouseParallaxX);
-      camera.position.y = -mouseY * (reduced ? 0 : HELIX_CONFIG.mouseParallaxY);
+      // Mouse parallax (desktop fine pointers only)
+      if (enableParallax) {
+        mouseX += (mouseTargetX - mouseX) * 0.06;
+        mouseY += (mouseTargetY - mouseY) * 0.06;
+      }
+      camera.position.x = enableParallax ? mouseX * HELIX_CONFIG.mouseParallaxX : 0;
+      camera.position.y = enableParallax ? -mouseY * HELIX_CONFIG.mouseParallaxY : 0;
       camera.lookAt(0, 0, 0);
 
       // Determine nearest front-facing panel & modulate opacity/scale
@@ -565,7 +565,27 @@ export function HelixTimeline({
       renderer.render(scene, camera);
     };
 
-    rafId = requestAnimationFrame(renderFrame);
+    const startLoop = () => {
+      if (rafId) return;
+      lastTime = performance.now();
+      rafId = requestAnimationFrame(renderFrame);
+    };
+    const stopLoop = () => {
+      if (!rafId) return;
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    };
+
+    // Stop the render loop entirely while the timeline is off-screen
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) startLoop();
+        else stopLoop();
+      },
+      { threshold: 0.02 }
+    );
+    io.observe(stage);
+    startLoop();
 
     host.addEventListener("pointerdown", onPointerDown);
     host.addEventListener("pointermove", onPointerMove);
@@ -573,7 +593,7 @@ export function HelixTimeline({
     host.addEventListener("pointerleave", onPointerLeave);
 
     return () => {
-      cancelAnimationFrame(rafId);
+      stopLoop();
       st?.kill();
       io.disconnect();
       ro.disconnect();

@@ -1,15 +1,35 @@
 "use client";
 
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { THEMES } from "@/lib/data";
+import themeCommunity from "../public/images/theme-community.jpg";
+import themeCyber from "../public/images/theme-cyber.jpg";
+import themeDisaster from "../public/images/theme-disaster.jpg";
+import themeFinance from "../public/images/theme-finance.jpg";
+import themeFood from "../public/images/theme-food.jpg";
+import themeHealth from "../public/images/theme-health2.jpg";
+import themeLaw from "../public/images/theme-law.jpg";
+import themeOpen from "../public/images/theme-open.jpg";
 import { Starburst } from "./BrandShapes";
 
 gsap.registerPlugin(ScrollTrigger);
+
+// Static imports give us intrinsic dimensions + automatic blur placeholders
+const THEME_IMAGES: Record<string, StaticImageData> = {
+  "/images/theme-community.jpg": themeCommunity,
+  "/images/theme-cyber.jpg": themeCyber,
+  "/images/theme-disaster.jpg": themeDisaster,
+  "/images/theme-finance.jpg": themeFinance,
+  "/images/theme-food.jpg": themeFood,
+  "/images/theme-health2.jpg": themeHealth,
+  "/images/theme-law.jpg": themeLaw,
+  "/images/theme-open.jpg": themeOpen,
+};
 
 const COUNT = THEMES.length;
 const HALF = COUNT / 2;
@@ -391,6 +411,7 @@ export function Themes() {
           <div className="themes-track">
             {THEMES.map((theme, idx) => {
               const isActive = active === idx;
+              const themeImage = THEME_IMAGES[theme.image];
               return (
                 <article
                   key={theme.index}
@@ -403,9 +424,10 @@ export function Themes() {
                 >
                   <div className="theme-card-media" aria-hidden="true">
                     <Image
-                      src={theme.image}
+                      src={themeImage ?? theme.image}
                       alt={theme.alt}
                       fill
+                      placeholder={themeImage ? "blur" : "empty"}
                       sizes="(max-width: 900px) 76vw, 420px"
                       style={{ objectPosition: theme.position }}
                       draggable={false}

@@ -302,6 +302,19 @@
   outline-offset: 4px;
 }
 
+/* Coarse-pointer (touch/mobile) cost reductions */
+@media (pointer: coarse) {
+  .themes-sun {
+    animation: none;
+  }
+  .helix-overlay-card,
+  .helix-progress {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(15, 4, 8, 0.92);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .track-panel,
   .track-panel-media img,
@@ -1107,6 +1120,37 @@
   transition: stroke 0.35s var(--ease), fill 0.35s var(--ease);
 }
 
+/* Hover/focus podium highlight is CSS-only so the Prizes section stays a server component */
+.prize-slot {
+  transition: transform 0.45s var(--ease);
+}
+.prize-podium:has(.prize-slot--left:hover, .prize-panel-shape--left:hover) .prize-panel-shape--left {
+  fill: url(#lfc-prize-side-hover);
+  stroke: rgba(178, 65, 80, 0.52);
+  stroke-width: 2px;
+}
+.prize-podium:has(.prize-slot--right:hover, .prize-panel-shape--right:hover) .prize-panel-shape--right {
+  fill: url(#lfc-prize-side-hover);
+  stroke: rgba(178, 65, 80, 0.52);
+  stroke-width: 2px;
+}
+.prize-podium:has(.prize-slot--center:hover, .prize-panel-shape--center:hover) .prize-panel-shape--center {
+  fill: url(#lfc-prize-win-hover);
+  stroke: rgba(204, 178, 126, 0.78);
+  stroke-width: 2.25px;
+}
+.prize-podium:has(.prize-slot--left:hover, .prize-panel-shape--left:hover) .prize-rule--left {
+  stroke: #b24150;
+}
+.prize-podium:has(.prize-slot--right:hover, .prize-panel-shape--right:hover) .prize-rule--right {
+  stroke: #b24150;
+}
+.prize-podium:has(.prize-slot--left:hover, .prize-panel-shape--left:hover) .prize-slot--left,
+.prize-podium:has(.prize-slot--center:hover, .prize-panel-shape--center:hover) .prize-slot--center,
+.prize-podium:has(.prize-slot--right:hover, .prize-panel-shape--right:hover) .prize-slot--right {
+  transform: translateY(-4px);
+}
+
 .prize-slot {
   position: absolute;
   z-index: 2;
@@ -1118,10 +1162,6 @@
   pointer-events: auto;
   cursor: default;
   transition: transform 0.45s var(--ease);
-}
-
-.prize-slot.is-active {
-  transform: translateY(-4px);
 }
 
 .prize-slot--left {
@@ -1460,6 +1500,18 @@
   position: relative;
   height: 78svh;
   min-height: 540px;
+}
+
+/* Keep phone geometry stable before hydration (and while the lazy placeholder shows) */
+@media (max-width: 900px) {
+  .helix-track {
+    height: auto;
+  }
+  .helix-track .helix-stage {
+    position: relative;
+    height: 78svh;
+    min-height: 540px;
+  }
 }
 
 /* Quiet dark dot-grid background matching Love For Code dark palette */

@@ -1,20 +1,18 @@
-"use client";
-
-import { useEffect, useState } from "react";
-import { EVENT_START, TIMELINE } from "@/lib/data";
+import { TIMELINE } from "@/lib/data";
 import { Starburst } from "./BrandShapes";
-import { HelixTimeline, type HelixTimelineEvent } from "./HelixTimeline";
+import { HelixTimelineMount } from "./HelixTimelineMount";
+import type { HelixTimelineEvent } from "./HelixTimeline";
 import { Reveal } from "./Reveal";
+import { TimelineClock } from "./TimelineClock";
 
-type TimeLeft = { days: string; hours: string; mins: string; secs: string };
-
+// Pre-cropped 1024x384 WebP textures for the WebGL helix panels (see public/images/helix)
 const PHASE_IMAGES = [
-  "/images/poster-lfc.jpg",
-  "/images/theme-time.jpg",
-  "/images/theme-agents.jpg",
-  "/images/theme-shadow.jpg",
-  "/images/about-crowd.jpg",
-  "/images/about-hall.jpg",
+  "/images/helix/poster-lfc.webp",
+  "/images/helix/theme-time.webp",
+  "/images/helix/theme-agents.webp",
+  "/images/helix/theme-shadow.webp",
+  "/images/helix/about-crowd.webp",
+  "/images/helix/about-hall.webp",
 ];
 
 const HELIX_EVENTS: HelixTimelineEvent[] = TIMELINE.map((item, idx) => ({
@@ -26,37 +24,7 @@ const HELIX_EVENTS: HelixTimelineEvent[] = TIMELINE.map((item, idx) => ({
   image: PHASE_IMAGES[idx % PHASE_IMAGES.length],
 }));
 
-function pad(value: number) {
-  return String(Math.max(0, value)).padStart(2, "0");
-}
-
-function getTimeLeft(): TimeLeft {
-  const diff = new Date(EVENT_START).getTime() - Date.now();
-  if (Number.isNaN(diff) || diff <= 0) {
-    return { days: "00", hours: "00", mins: "00", secs: "00" };
-  }
-  return {
-    days: pad(Math.floor(diff / 86_400_000)),
-    hours: pad(Math.floor((diff / 3_600_000) % 24)),
-    mins: pad(Math.floor((diff / 60_000) % 60)),
-    secs: pad(Math.floor((diff / 1000) % 60)),
-  };
-}
-
 export function Timeline() {
-  const [time, setTime] = useState<TimeLeft>({
-    days: "--",
-    hours: "--",
-    mins: "--",
-    secs: "--",
-  });
-
-  useEffect(() => {
-    setTime(getTimeLeft());
-    const id = window.setInterval(() => setTime(getTimeLeft()), 1000);
-    return () => window.clearInterval(id);
-  }, []);
-
   return (
     <section
       className="band band-dark timeline-helix-section"
@@ -84,34 +52,11 @@ export function Timeline() {
         </div>
 
         {/* 5-Column Vertical-Hairline Live Clock Strip */}
-        <div className="clock-strip" aria-label="Time remaining until Zero Hour">
-          <div className="clock-cell">
-            <span className="clock-cell-label">Days</span>
-            <span className="clock-cell-num">{time.days}</span>
-          </div>
-          <div className="clock-cell">
-            <span className="clock-cell-label">Hours</span>
-            <span className="clock-cell-num">{time.hours}</span>
-          </div>
-          <div className="clock-cell">
-            <span className="clock-cell-label">Minutes</span>
-            <span className="clock-cell-num">{time.mins}</span>
-          </div>
-          <div className="clock-cell">
-            <span className="clock-cell-label">Seconds</span>
-            <span className="clock-cell-num is-accent">{time.secs}</span>
-          </div>
-          <div className="clock-cell">
-            <span className="clock-cell-label">NIT Patna Status</span>
-            <span className="clock-status-pill">
-              <i aria-hidden="true" /> Registrations Open
-            </span>
-          </div>
-        </div>
+        <TimelineClock />
       </div>
 
-      {/* 3D Cylindrical Helix Ribbon Timeline */}
-      <HelixTimeline events={HELIX_EVENTS} />
+      {/* 3D Cylindrical Helix Ribbon Timeline (lazy-mounted near the viewport) */}
+      <HelixTimelineMount events={HELIX_EVENTS} />
     </section>
   );
 }
